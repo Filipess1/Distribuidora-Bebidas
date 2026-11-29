@@ -10,7 +10,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 from sqlalchemy import create_engine, text
 
-from licencas import CATALOGO_APPS, renderizar_painel_admin_licencas, validar_licenca
+from licencas import CATALOGO_APPS, validar_licenca
 
 try:
     import extra_streamlit_components as stx
@@ -324,8 +324,8 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
                             else:
                                 st.error(f"PIN incorreto ({tentativas}/5 tentativas).")
 
-        with st.expander("💼 Painel do Proprietário — Gerar & Gerenciar Licenças (SaaS)", expanded=False):
-            renderizar_painel_admin_licencas(APP_KEY, "db_login")
+        with st.expander("🔑 Dica de Acesso", expanded=False):
+            st.caption("Use a Chave de Licença fornecida pelo administrador.")
     st.stop()
 
 
