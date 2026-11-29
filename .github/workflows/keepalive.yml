@@ -25,7 +25,7 @@ jobs:
           urls = [
               "https://distribuidora-bebidas.streamlit.app",
               "https://deposito-alimentos.streamlit.app",
-              "https://barbearia-app.streamlit.app",
+              "https://barbearia-app-ofyes8wqi9x5ucnptk5c39.streamlit.app",
               "https://d8u3lfq2zd9xksxkpy4rul.streamlit.app",
           ]
           extra = os.environ.get("EXTRA_URLS", "").strip()

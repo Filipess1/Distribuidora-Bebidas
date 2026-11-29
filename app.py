@@ -37,7 +37,7 @@ def _obter_urls_apps_keepalive() -> list:
     padrao = [
         "https://distribuidora-bebidas.streamlit.app",
         "https://deposito-alimentos.streamlit.app",
-        "https://barbearia-app.streamlit.app",
+        "https://barbearia-app-ofyes8wqi9x5ucnptk5c39.streamlit.app",
         "https://safe-training-monitor-stm.streamlit.app",
         "https://safe-training-monitor.streamlit.app",
         "https://d8u3lfq2zd9xksxkpy4rul.streamlit.app",
