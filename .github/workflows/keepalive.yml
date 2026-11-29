@@ -23,8 +23,8 @@ jobs:
           from playwright.sync_api import sync_playwright
 
           urls = [
-              "https://distribuidora-bebidas.streamlit.app",
-              "https://deposito-alimentos.streamlit.app",
+              "https://distribuidora-bebidas-xdkkyvdvxngynpdojccjbf.streamlit.app",
+              "https://deposito-alimentos-wlu6uarcxstmggedvso7nw.streamlit.app",
               "https://barbearia-app-ofyes8wqi9x5ucnptk5c39.streamlit.app",
               "https://d8u3lfq2zd9xksxkpy4rul.streamlit.app",
           ]

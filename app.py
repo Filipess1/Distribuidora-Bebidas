@@ -35,8 +35,8 @@ SERVER_CJS_FILE = os.path.join(BASE_DIR, "server.cjs")
 def _obter_urls_apps_keepalive() -> list:
     """Lista de URLs públicas (Streamlit Cloud) e locais para manter acordadas 24/7 sem hibernar."""
     padrao = [
-        "https://distribuidora-bebidas.streamlit.app",
-        "https://deposito-alimentos.streamlit.app",
+        "https://distribuidora-bebidas-xdkkyvdvxngynpdojccjbf.streamlit.app",
+        "https://deposito-alimentos-wlu6uarcxstmggedvso7nw.streamlit.app",
         "https://barbearia-app-ofyes8wqi9x5ucnptk5c39.streamlit.app",
         "https://safe-training-monitor-stm.streamlit.app",
         "https://safe-training-monitor.streamlit.app",
