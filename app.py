@@ -188,6 +188,60 @@ def _validar_cookie_sessao(token: str):
         return None
 
 
+COOKIE_LIC_NOME = "db_licenca_ativada"
+LIC_LOCAL_FILE = os.path.join(BASE_DIR, ".licenca_ativa")
+
+
+def _criar_cookie_licenca(chave_lic: str) -> str:
+    payload = base64.urlsafe_b64encode(
+        json.dumps({"l": chave_lic, "exp": int(time.time()) + 365 * 86400}, separators=(",", ":")).encode("utf-8")
+    ).decode("ascii")
+    sig = hmac.new(_chave_cookie(), payload.encode("ascii"), hashlib.sha256).hexdigest()
+    return f"{payload}.{sig}"
+
+
+def _validar_cookie_licenca(token: str):
+    if not token or "." not in str(token):
+        return None
+    try:
+        payload_b64, sig = str(token).rsplit(".", 1)
+        sig_esperada = hmac.new(_chave_cookie(), payload_b64.encode("ascii"), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(sig, sig_esperada):
+            return None
+        dados = json.loads(base64.urlsafe_b64decode(payload_b64.encode("ascii")).decode("utf-8"))
+        if int(dados.get("exp", 0)) < time.time():
+            return None
+        return str(dados.get("l") or "").strip().upper() or None
+    except Exception:
+        return None
+
+
+def _ler_licenca_salva_local():
+    if os.path.exists(LIC_LOCAL_FILE):
+        try:
+            with open(LIC_LOCAL_FILE, "r", encoding="utf-8") as f:
+                return f.read().strip().upper() or None
+        except Exception:
+            pass
+    return None
+
+
+def _gravar_licenca_salva_local(chave_lic: str):
+    try:
+        with open(LIC_LOCAL_FILE, "w", encoding="utf-8") as f:
+            f.write(chave_lic.strip().upper())
+    except Exception:
+        pass
+
+
+def _limpar_licenca_salva_local():
+    try:
+        if os.path.exists(LIC_LOCAL_FILE):
+            os.remove(LIC_LOCAL_FILE)
+    except Exception:
+        pass
+
+
 def _pins_da_licenca(res_lic: dict) -> dict:
     lic = res_lic.get("licenca", {})
     if lic.get("is_master") or lic.get("chave") == CATALOGO_APPS[APP_KEY]["chave_mestre"]:
@@ -200,16 +254,28 @@ def _pins_da_licenca(res_lic: dict) -> dict:
 
 
 def _verificar_pin_acesso(titulo_app: str, icone: str):
-    """Bloqueia o acesso no servidor Streamlit, valida a Chave de Licença SaaS e mantém a sessão em cookie HMAC."""
+    """Bloqueia o acesso no servidor Streamlit, valida a Chave de Licença SaaS (ocultando após 1ª ativação até vencer) e mantém a sessão em cookie HMAC."""
     chave_padrao = CATALOGO_APPS[APP_KEY]["chave_mestre"]
-    raw_lic_param = st.query_params.get("lic", "")
-    lic_sugerida = str(raw_lic_param).strip().upper() if raw_lic_param else chave_padrao
+    raw_lic_param = str(st.query_params.get("lic", "")).strip().upper()
 
     cookie_manager = stx.CookieManager(key="db_cookie_manager") if stx else None
     cookies = (cookie_manager.get_all() or {}) if cookie_manager else {}
     cookie_token = cookies.get(COOKIE_NOME)
+    cookie_lic_token = cookies.get(COOKIE_LIC_NOME)
 
-    # Logout em andamento: apaga o cookie antes de mostrar o login
+    if raw_lic_param == "TROCAR":
+        st.session_state.pop("licenca_chave", None)
+        _limpar_licenca_salva_local()
+        if cookie_manager and cookie_lic_token:
+            cookie_manager.delete(COOKIE_LIC_NOME, key="del_db_lic_trocar")
+
+    # Grava cookie de licença pendente após ativação
+    pendente_lic = st.session_state.pop("_salvar_lic_cookie", None)
+    if pendente_lic and cookie_manager:
+        exp_lic = datetime.datetime.now() + datetime.timedelta(days=365)
+        cookie_manager.set(COOKIE_LIC_NOME, pendente_lic, expires_at=exp_lic, key="set_db_lic_cookie")
+
+    # Logout em andamento: apaga apenas o cookie de sessão do usuário (mantém a licença ativada!)
     if st.session_state.get("_logout_pendente"):
         if cookie_manager and cookie_token:
             cookie_manager.delete(COOKIE_NOME, key="del_db_cookie")
@@ -222,6 +288,10 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
         res_lic = validar_licenca(chave_sess, APP_KEY)
         if not res_lic.get("valida"):
             st.session_state.pop("pin_autenticado", None)
+            st.session_state.pop("licenca_chave", None)
+            _limpar_licenca_salva_local()
+            if cookie_manager and cookie_lic_token:
+                cookie_manager.delete(COOKIE_LIC_NOME, key="del_db_lic_exp")
             st.error(f"⛔ {res_lic.get('motivo', 'Licença inválida ou expirada.')}")
         else:
             pendente = st.session_state.pop("_salvar_cookie", None)
@@ -246,6 +316,9 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
                 st.session_state["operador_nome"] = op_rest
                 st.session_state["licenca_chave"] = chave_rest
                 return perfil_rest, op_rest, res_lic
+            _limpar_licenca_salva_local()
+            if cookie_manager and cookie_lic_token:
+                cookie_manager.delete(COOKIE_LIC_NOME, key="del_db_lic_exp2")
             st.error(f"⛔ {res_lic.get('motivo', 'Licença expirada ou bloqueada.')}")
         st.session_state["_cookie_invalido"] = True
         if cookie_manager:
@@ -261,17 +334,37 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
         st.error(f"🔒 Muitas tentativas incorretas. Sistema bloqueado por {restante}s.")
         st.stop()
 
+    # Verifica se já existe uma licença válida salva (sessão, URL, cookie ou arquivo local)
+    chave_ativa = (
+        (raw_lic_param if raw_lic_param and raw_lic_param != "TROCAR" else None)
+        or st.session_state.get("licenca_chave")
+        or _validar_cookie_licenca(cookie_lic_token)
+        or _ler_licenca_salva_local()
+    )
+    res_lic_ativa = validar_licenca(chave_ativa, APP_KEY) if chave_ativa else {"valida": False}
+    licenca_ja_ok = bool(res_lic_ativa.get("valida"))
+    if chave_ativa and not licenca_ja_ok:
+        st.session_state.pop("licenca_chave", None)
+        _limpar_licenca_salva_local()
+        if cookie_manager and cookie_lic_token:
+            cookie_manager.delete(COOKIE_LIC_NOME, key="del_db_lic_inv")
+        st.warning(f"⛔ {res_lic_ativa.get('motivo', 'Sua licença venceu ou foi bloqueada. Informe uma nova chave abaixo.')}")
+
     _, col_centro, _ = st.columns([1, 1.5, 1])
     with col_centro:
         st.markdown("<div style='height: 6vh'></div>", unsafe_allow_html=True)
         with st.form("form_pin_acesso"):
             st.markdown(f"### {icone} {titulo_app}")
-            st.caption("Informe a Chave de Licença da sua empresa, seu perfil e o PIN")
-            chave_lic_input = st.text_input(
-                "🔑 Chave de Licença:",
-                value=lic_sugerida,
-                placeholder="Ex: BEB-2026-XXXX",
-            )
+            if licenca_ja_ok:
+                st.caption("Selecione o perfil, informe seu nome e o PIN")
+                chave_lic_input = res_lic_ativa["licenca"]["chave"]
+            else:
+                st.caption("Ative sua Chave de Licença (apenas na 1ª vez ou renovação), escolha o perfil e digite o PIN")
+                chave_lic_input = st.text_input(
+                    "🔑 Chave de Licença:",
+                    value=raw_lic_param if (raw_lic_param and raw_lic_param != "TROCAR") else "",
+                    placeholder=f"Ex: {chave_padrao} ou BEB-2026-XXXX",
+                )
             perfil = st.selectbox(
                 "Perfil:",
                 options=["ceo", "gerente", "vendedor"],
@@ -285,7 +378,7 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
             entrar = st.form_submit_button("Entrar no Sistema", type="primary", use_container_width=True)
 
             if entrar:
-                res_lic = validar_licenca(chave_lic_input, APP_KEY)
+                res_lic = res_lic_ativa if licenca_ja_ok else validar_licenca(chave_lic_input, APP_KEY)
                 if not res_lic.get("valida"):
                     st.error(f"⛔ {res_lic.get('motivo', 'Chave de licença inválida.')}")
                 else:
@@ -302,11 +395,13 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
                             if not nome_limpo:
                                 nome_limpo = "Dono / CEO" if perfil == "ceo" else "Gerente"
                             chave_ok = res_lic["licenca"]["chave"]
+                            _gravar_licenca_salva_local(chave_ok)
                             st.session_state["pin_autenticado"] = True
                             st.session_state["nivel_acesso"] = perfil
                             st.session_state["operador_nome"] = nome_limpo
                             st.session_state["licenca_chave"] = chave_ok
                             st.session_state["_salvar_cookie"] = _criar_cookie_sessao(perfil, nome_limpo, chave_ok)
+                            st.session_state["_salvar_lic_cookie"] = _criar_cookie_licenca(chave_ok)
                             st.session_state.pop("_cookie_invalido", None)
                             st.session_state.pop("_logout_pendente", None)
                             st.rerun()
@@ -323,9 +418,6 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
                                 st.error("🔒 Limite de 5 tentativas excedido. Acesso bloqueado globalmente por 5 minutos.")
                             else:
                                 st.error(f"PIN incorreto ({tentativas}/5 tentativas).")
-
-        with st.expander("🔑 Dica de Acesso", expanded=False):
-            st.caption("Use a Chave de Licença fornecida pelo administrador.")
     st.stop()
 
 
