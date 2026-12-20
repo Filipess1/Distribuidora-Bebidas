@@ -32,7 +32,8 @@ st.markdown("""
         #MainMenu, header, footer, [data-testid="stHeader"], [data-testid="stToolbar"],
         [data-testid="stDecoration"], [data-testid="stStatusWidget"], .stAppDeployButton,
         div[class*="viewerBadge"], div[class*="profileContainer"],
-        a[href*="github.com"], a[href*="streamlit.io/cloud"] {
+        [data-testid="manage-app-button"], div[class*="terminalButton"],
+        a[href*="github.com"], a[href*="streamlit.io/cloud"], a[href*="share.streamlit.io"] {
             display: none !important;
             visibility: hidden !important;
             height: 0 !important;
