@@ -628,6 +628,15 @@ st.markdown("""
             overflow-x: hidden !important;
             margin: 0 !important;
             padding: 0 !important;
+            background: #f5f5f4 !important;
+        }
+        [data-testid="stBottom"], [data-testid="stBottomBlockContainer"] {
+            display: none !important;
+            height: 0 !important;
+        }
+        [data-testid="stVerticalBlock"] {
+            gap: 0 !important;
+            row-gap: 0 !important;
         }
         .block-container, [data-testid="stMainBlockContainer"] {
             padding: 0 !important;
@@ -641,7 +650,12 @@ st.markdown("""
             margin: 0 !important;
             padding: 0 !important;
         }
-        iframe {
+        iframe[height="0"], iframe[src*="cookie"] {
+            height: 0 !important;
+            min-height: 0 !important;
+            display: none !important;
+        }
+        iframe[srcdoc] {
             border: none !important;
             width: 100% !important;
             max-width: 100vw !important;
