@@ -800,6 +800,7 @@ bridge_script = f"""
   function garantirCatalogoAtualizado() {{
     if (!cloudDb.produtos.length ||
         !cloudDb.produtos.some(p => p.categoria === 'Cigarros Picados (Unidade)') ||
+        !cloudDb.produtos.some(p => /Gul[aã]o/i.test(p.nome || '')) ||
         cloudDb.produtos.some(p => /Picado|Unidade \(avulso\)/i.test(p.nome || '') && p.unPorCx !== 1)) {{
       try {{
         completarCatalogoDemo(cloudDb);

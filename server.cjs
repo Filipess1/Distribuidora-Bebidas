@@ -588,7 +588,13 @@ const CATALOGO_DEMO = [
   ['Cup Noodles Nissin Carne / Yakissoba / Legumes 69g', 'Nissin', 'Miojos & Massas Rápidas', '69g', 'Caixa', 12, 0, 48.0, 5.99, 2, 'Nissin Foods', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 200, '7891079013045'],
   ['Miojo Nissin Turma da Mônica 85g', 'Nissin', 'Miojos & Massas Rápidas', '85g', 'Fardo', 24, 0, 48.0, 2.99, 2, 'Nissin Foods', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 180, '7891079000236'],
   ['Bala / Pirulito Blong / Freegells / Gud\'s Ball (Unidade)', 'Peccin / Riclan', 'Chocolates & Doces', '1 un', 'Pacote', 50, 0, 18.0, 0.75, 2, 'Peccin / Riclan', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 300, '7896058501018'],
-  ['Doce em Pote (Cocada / Banana / Pé de Moleque / Fondant) un', 'Doce Mais / Clamel', 'Chocolates & Doces', '1 un', 'Pote', 24, 0, 36.0, 2.50, 2, 'Doce Mais', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 180, '7898912347011']
+  ['Doce em Pote (Cocada / Banana / Pé de Moleque / Fondant) un', 'Doce Mais / Clamel', 'Chocolates & Doces', '1 un', 'Pote', 24, 0, 36.0, 2.50, 2, 'Doce Mais', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 180, '7898912347011'],
+  // Salgadinhos adicionais da prateleira (Gulão, Peliskão, Pelitas, Freetoz, Kró)
+  ['Salgadinho Gulão Assado (Churrasco / Cebola / Presunto) 70g', 'Gulão', 'Salgadinhos & Petiscos', '70g', 'Fardo', 10, 0, 22.0, 3.50, 2, 'Gulão Alimentos', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348018'],
+  ['Salgadinho Peliskão Sabores (Queijo / Presunto / Churrasco) 60g', 'Peliskão', 'Salgadinhos & Petiscos', '60g', 'Fardo', 10, 0, 20.0, 3.00, 2, 'Peliskão', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348025'],
+  ['Torresmo / Pururuca Pelitas Bacon 50g', 'Pelitas', 'Salgadinhos & Petiscos', '50g', 'Fardo', 10, 0, 25.0, 4.00, 2, 'Pelitas', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348032'],
+  ['Batata / Salgadinho Freetoz (Churrasco / Cebola) 60g', 'Freetoz', 'Salgadinhos & Petiscos', '60g', 'Fardo', 10, 0, 22.0, 3.50, 2, 'Freetoz', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348049'],
+  ['Salgadinho Kró / Mais Kró (Requeijão / Churrasco / Queijo / Bacon) 60g', 'Kró', 'Salgadinhos & Petiscos', '60g', 'Fardo', 10, 0, 20.0, 3.00, 2, 'Kró Alimentos', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348056']
 ];
 
 function normChaveProd(s) {
