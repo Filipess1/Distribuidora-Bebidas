@@ -963,11 +963,12 @@
     $('v-entrada').innerHTML = '<datalist id="dl-prod"></datalist><div class="grid lg:grid-cols-5 gap-4">' +
       '<form id="en-form" class="card p-5 lg:col-span-3 space-y-4" autocomplete="off"><div><h2 class="font-extrabold text-lg">📥 Entrada de compra (manual)</h2><p class="text-xs text-stone-500">Registre o que chegou do fornecedor. Cada validade vira um lote — é isso que faz o FEFO funcionar.</p></div>' +
       '<div><label class="lbl">Produto *</label><div class="flex gap-2"><input id="en-prod" list="dl-prod" class="inp" placeholder="Digite o nome ou o código de barras…"><button type="button" class="btn btn-dark" onclick="A.enScan()">📷</button><button type="button" class="btn btn-out" onclick="A.produtoModal(null,null,A.enNovo)">➕ Novo</button></div><div id="en-info" class="mt-2 text-xs"></div></div>' +
-      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3"><div><label class="lbl">Caixas *</label><input id="en-cx" type="number" min="0" class="inp" value="1"></div><div><label class="lbl">Un. soltas</label><input id="en-un" type="number" min="0" class="inp" value="0"></div>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-5 gap-3"><div><label class="lbl">Caixas</label><input id="en-cx" type="number" min="0" class="inp" value="1"></div><div><label class="lbl">Un. soltas</label><input id="en-un" type="number" min="0" class="inp" value="0"></div>' +
+      '<div><label class="lbl">Qtd. total (un) *</label><input id="en-qtd" type="number" min="0" class="inp font-bold" value="1"></div>' +
       '<div><label class="lbl">Custo da caixa (R$)</label><input id="en-custo" type="number" step="0.01" min="0" class="inp"></div><div><label class="lbl">Total (R$)</label><div id="en-total" class="inp bg-stone-100 font-bold">—</div></div></div>' +
       '<div class="grid sm:grid-cols-3 gap-3"><div><label class="lbl">Validade *</label><input id="en-val" type="date" class="inp" required></div><div><label class="lbl">Lote</label><input id="en-lote" class="inp" placeholder="auto pela validade"></div><div><label class="lbl">Fabricação</label><input id="en-fab" type="date" class="inp"></div></div>' +
       '<div class="flex flex-wrap gap-1.5 items-center text-[11px]"><span class="font-bold text-stone-500">Validade rápida:</span>' + [3, 6, 9, 12, 18, 24].map(function (m) { return '<button type="button" class="btn btn-out btn-sm" onclick="A.enVal(' + m + ')">+' + m + ' meses</button>'; }).join('') + '</div>' +
-      '<div class="grid sm:grid-cols-2 gap-3"><div><label class="lbl">Depósito</label><select id="en-dep" class="inp"></select></div><div><label class="lbl">Posição / rua / palete</label><input id="en-pos" class="inp" placeholder="Ex: Rua B, palete 4"></div>' +
+      '<div class="grid sm:grid-cols-2 gap-3"><div><label class="lbl">Local / Depósito</label><select id="en-dep" class="inp"></select></div><div><label class="lbl">Posição / prateleira / balcão</label><input id="en-pos" class="inp" placeholder="Ex: Prateleira 2, Balcão caixa"></div>' +
       '<div><label class="lbl">Fornecedor</label><input id="en-forn" class="inp"></div><div><label class="lbl">Nº da nota fiscal</label><input id="en-nf" class="inp"></div></div>' +
       '<label class="flex items-center gap-2 text-xs font-semibold text-stone-600 cursor-pointer"><input id="en-atual" type="checkbox" checked class="w-4 h-4 accent-amber-600"> Atualizar o custo cadastrado do produto com este valor</label>' +
       '<div id="en-err" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div><button class="btn btn-pri w-full !py-3 text-sm">✅ Registrar entrada no estoque</button></form>' +
@@ -977,7 +978,9 @@
     var f = $('en-form');
     $('en-prod').addEventListener('change', entradaSelecionar);
     $('en-prod').addEventListener('input', function () { if (resolverProd(this.value)) entradaSelecionar(); });
-    ['en-cx', 'en-un', 'en-custo'].forEach(function (i) { $(i).addEventListener('input', entradaTotal); });
+    ['en-cx', 'en-un'].forEach(function (i) { $(i).addEventListener('input', syncEntradaQtdFromCxUn); });
+    $('en-qtd').addEventListener('input', syncEntradaCxUnFromQtd);
+    $('en-custo').addEventListener('input', entradaTotal);
     f.onsubmit = A.enSubmit;
   }
   function entradaProd() { return resolverProd($('en-prod').value); }
@@ -987,24 +990,38 @@
     var e = E[p.id];
     el.innerHTML = '<div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-stone-700">' + (CAT_ICON[p.categoria] || '') + ' <b>' + esc(p.nome) + '</b> · ' + esc(p.tipoEmb) + ' com ' + p.unPorCx + ' un · em estoque: <b>' + fmtQtd(e.total, p.unPorCx) + '</b>' + (p.minimo ? ' (mín. ' + fmtQtd(p.minimo, p.unPorCx) + ')' : '') + '</div>';
   }
+  function syncEntradaQtdFromCxUn() {
+    var p = entradaProd(), unPorCx = p ? Math.max(1, p.unPorCx || 1) : 1;
+    var cx = Math.max(0, Math.round(toNum($('en-cx').value)));
+    var un = Math.max(0, Math.round(toNum($('en-un').value)));
+    $('en-qtd').value = cx * unPorCx + un;
+    entradaTotal();
+  }
+  function syncEntradaCxUnFromQtd() {
+    var p = entradaProd(), unPorCx = p ? Math.max(1, p.unPorCx || 1) : 1;
+    var qtd = Math.max(0, Math.round(toNum($('en-qtd').value)));
+    if (unPorCx <= 1) { $('en-cx').value = qtd; $('en-un').value = 0; }
+    else { $('en-cx').value = Math.floor(qtd / unPorCx); $('en-un').value = qtd % unPorCx; }
+    entradaTotal();
+  }
   function entradaSelecionar() {
     var p = entradaProd(); entradaInfo(); if (!p) return;
     $('en-custo').value = p.custo ? (Math.round(p.custo * p.unPorCx * 100) / 100) : '';
     if (p.fornecedor && !$('en-forn').value) $('en-forn').value = p.fornecedor;
     if (p.depositoPadrao) $('en-dep').value = p.depositoPadrao;
-    entradaTotal();
+    syncEntradaQtdFromCxUn();
   }
   function entradaTotal() {
     var p = entradaProd(), el = $('en-total'); if (!p) { el.textContent = '—'; return; }
-    var cx = toNum($('en-cx').value), un = toNum($('en-un').value), c = toNum($('en-custo').value);
-    el.textContent = c ? brl((cx + un / p.unPorCx) * c) : '—';
+    var qtd = Math.max(0, Math.round(toNum($('en-qtd').value))), c = toNum($('en-custo').value);
+    el.textContent = c ? brl((qtd / Math.max(1, p.unPorCx || 1)) * c) : '—';
   }
   A.enNovo = function (p) { $('en-prod').value = rotuloProd(p); entradaSelecionar(); };
   A.enVal = function (m) { var d = new Date(); d.setMonth(d.getMonth() + m); $('en-val').value = diaLocal(d); };
   A.enScan = function () {
     A.scanner(function (code) {
       var r = acharPorCodigo(code);
-      if (r) { $('en-prod').value = rotuloProd(r.p); entradaSelecionar(); if (r.caixa) { $('en-cx').value = 1; $('en-un').value = 0; toast('Código da caixa: 1 caixa de ' + r.p.nome); } $('en-val').focus(); }
+      if (r) { $('en-prod').value = rotuloProd(r.p); entradaSelecionar(); if (r.caixa) { $('en-cx').value = 1; $('en-un').value = 0; syncEntradaQtdFromCxUn(); toast('Código da caixa: 1 caixa de ' + r.p.nome); } $('en-val').focus(); }
       else cadastrarPorCodigo(code, A.enNovo);
     }, 'Escanear produto recebido');
   };
@@ -1014,12 +1031,12 @@
     var p = entradaProd();
     try {
       if (!p) throw new Error('Escolha um produto da lista (ou cadastre em ➕ Novo)');
-      var qtd = Math.round(toNum($('en-cx').value)) * p.unPorCx + Math.round(toNum($('en-un').value));
+      var qtd = Math.max(0, Math.round(toNum($('en-qtd').value))) || (Math.round(toNum($('en-cx').value)) * p.unPorCx + Math.round(toNum($('en-un').value)));
       if (qtd <= 0) throw new Error('Informe a quantidade recebida');
       if (!$('en-val').value) throw new Error('Informe a validade — ela define a ordem de saída (FEFO)');
       await salvar('/api/entrada', { produtoId: p.id, qtd: qtd, validade: $('en-val').value, lote: $('en-lote').value, fabricacao: $('en-fab').value, deposito: $('en-dep').value, posicao: $('en-pos').value, fornecedor: $('en-forn').value, nf: $('en-nf').value, custoUn: toNum($('en-custo').value) / p.unPorCx, atualizarCusto: $('en-atual').checked },
         'Entrada registrada: ' + fmtQtd(qtd, p.unPorCx) + ' de ' + p.nome);
-      $('en-cx').value = 1; $('en-un').value = 0; $('en-lote').value = ''; $('en-fab').value = ''; $('en-pos').value = '';
+      $('en-cx').value = 1; $('en-un').value = 0; $('en-qtd').value = 1; $('en-lote').value = ''; $('en-fab').value = ''; $('en-pos').value = '';
       $('en-prod').focus(); $('en-prod').select();
     } catch (e) { err.textContent = e.message; err.classList.remove('hidden'); }
   };

@@ -41,7 +41,9 @@ const DEPOSITOS = [
   { nome: 'Galpão Principal', temp: 'Ambiente', icon: '🏭', cap: 12000 },
   { nome: 'Galpão Reserva / Paletes', temp: 'Ambiente', icon: '📦', cap: 10000 },
   { nome: 'Adega, Whiskies & Doses', temp: 'Ambiente (seguro)', icon: '🥃', cap: 1500 },
-  { nome: 'Gôndola & Balcão (Mercearia/Tabacaria)', temp: 'Ambiente', icon: '🚬', cap: 3500 }
+  { nome: 'Gôndola & Balcão (Mercearia/Tabacaria)', temp: 'Ambiente', icon: '🚬', cap: 3500 },
+  { nome: 'Balcão', temp: 'Ambiente', icon: '🛎️', cap: 1500 },
+  { nome: 'Prateleiras', temp: 'Ambiente', icon: '🗄️', cap: 4000 }
 ];
 const TIPOS_SAIDA = {
   'Venda': { venda: true },
@@ -83,6 +85,12 @@ function getDepositos(db) {
     db.depositos.forEach(d => {
       if (/^Freezer Vertical 0[1-6]$/i.test(d.nome || '') && d.cap === 800) {
         d.cap = 200;
+      }
+    });
+    ['Balcão', 'Prateleiras'].forEach(nomeObrigatorio => {
+      if (!db.depositos.some(d => (d.nome || '').toLowerCase() === nomeObrigatorio.toLowerCase())) {
+        const def = DEPOSITOS.find(d => d.nome === nomeObrigatorio);
+        if (def) db.depositos.push(Object.assign({}, def));
       }
     });
   }
