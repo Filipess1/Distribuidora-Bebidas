@@ -526,7 +526,69 @@ const CATALOGO_DEMO = [
   ['Bombom Lacta Ouro Branco 20g', 'Lacta', 'Chocolates & Doces', '20g', 'Pacote', 50, 0, 55, 2.0, 1, 'Mondelēz', 'Gôndola & Balcão (Mercearia/Tabacaria)', 1, 180, '7622300863357'],
   ['Bala Halls Extra Forte / Mentol 28g', 'Halls', 'Chocolates & Doces', '28g', 'Display', 21, 0, 31.5, 2.5, 1, 'Mondelēz', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 300, '7896000079565'],
   ['Chiclete Trident Menta / Hortelã 8g', 'Trident', 'Chocolates & Doces', '8g', 'Display', 21, 0, 35.7, 3.0, 1, 'Mondelēz', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 300, '7622300747350'],
-  ['Paçoca Rolha Paçoquita 15g (Unidade)', 'Santa Helena', 'Chocolates & Doces', '15g', 'Pote', 50, 0, 25, 1.0, 1, 'Santa Helena', 'Gôndola & Balcão (Mercearia/Tabacaria)', 1, 220, '7896336001053']
+  ['Paçoca Rolha Paçoquita 15g (Unidade)', 'Santa Helena', 'Chocolates & Doces', '15g', 'Pote', 50, 0, 25, 1.0, 1, 'Santa Helena', 'Gôndola & Balcão (Mercearia/Tabacaria)', 1, 220, '7896336001053'],
+  // Produtos adicionais identificados no estoque da loja (Conveniência Opção)
+  ['Cerveja Heineken 0.0% Zero Álcool Long Neck 330ml', 'Heineken', 'Cervejas', '330ml', 'Caixa', 24, 0, 124, 7.5, 5, 'Grupo Heineken', 'Câmara Fria (Cervejas)', 4, 150, '7896045506996'],
+  ['Cerveja Corona Cero 0.0% Long Neck 330ml', 'Corona', 'Cervejas', '330ml', 'Caixa', 24, 0, 144, 8.9, 4, 'Ambev', 'Câmara Fria (Cervejas)', 3, 150, '7501064191404'],
+  ['Cerveja Coronita Extra Long Neck 210ml', 'Corona', 'Cervejas', '210ml', 'Caixa', 24, 0, 118, 6.9, 4, 'Ambev', 'Câmara Fria (Cervejas)', 4, 150, '7501064191367'],
+  ['Cerveja Michelob Ultra Long Neck 330ml', 'Michelob', 'Cervejas', '330ml', 'Caixa', 24, 0, 120, 7.5, 4, 'Ambev', 'Câmara Fria (Cervejas)', 3, 150, '7891991295109'],
+  ['Cerveja Kaiser Pilsen Lata 350ml', 'Kaiser', 'Cervejas', '350ml', 'Caixa', 12, 0, 28.8, 3.5, 10, 'Grupo Heineken', 'Câmara Fria (Cervejas)', 10, 130, '7896045501120'],
+  ['Cerveja Caracu Escura Lata 350ml', 'Caracu', 'Cervejas', '350ml', 'Caixa', 12, 0, 39.6, 5.0, 5, 'Ambev', 'Câmara Fria (Cervejas)', 6, 150, '7891149104109'],
+  ['Cerveja Brahma 0.0% Lata 350ml', 'Brahma', 'Cervejas', '350ml', 'Caixa', 12, 0, 36.0, 4.5, 5, 'Ambev', 'Câmara Fria (Cervejas)', 6, 140, '7891149108107'],
+  ['Cerveja Eisenbahn Pilsen Lata 350ml', 'Eisenbahn', 'Cervejas', '350ml', 'Caixa', 12, 0, 42.0, 5.2, 6, 'Grupo Heineken', 'Câmara Fria (Cervejas)', 6, 140, '7898367980102'],
+  ['Cerveja Wienbier 58 Ruby Lata 473ml', 'Wienbier', 'Cervejas', '473ml', 'Caixa', 12, 0, 54.0, 6.5, 4, 'NewAge', 'Câmara Fria (Cervejas)', 4, 150, '7896265102107'],
+  ['Skol Beats Senses / GT / Red Mix Lata 269ml', 'Beats', 'Cervejas', '269ml', 'Caixa', 12, 0, 54.0, 7.0, 6, 'Ambev', 'Câmara Fria (Cervejas)', 8, 180, '7891991009911'],
+  ['51 Ice Sabores (Limão / Balada / Kiwi) 275ml', '51 Ice', 'Doses & Drinks', '275ml', 'Caixa', 12, 0, 54.0, 7.0, 5, 'Cia Müller', 'Câmara Fria (Cervejas)', 6, 200, '7896002101103'],
+  ['Smirnoff Ice Original Long Neck 275ml', 'Smirnoff', 'Doses & Drinks', '275ml', 'Caixa', 12, 0, 66.0, 8.5, 5, 'Diageo', 'Câmara Fria (Cervejas)', 6, 200, '7893218000558'],
+  ['Chopp de Vinho Campo Largo Red Draft 600ml', 'Campo Largo', 'Vinhos & Espumantes', '600ml', 'Caixa', 6, 0, 60.0, 14.0, 4, 'Zanlorenzi', 'Câmara Fria (Cervejas)', 4, 180, '7896324200102'],
+  ['Sidra Cereser / Líder / Celebrar 660ml', 'Cereser', 'Vinhos & Espumantes', '660ml', 'Caixa', 12, 0, 132.0, 16.0, 2, 'CRS Brands', 'Adega, Whiskies & Doses', 3, 720, '7896001300101'],
+  ['Energético Baly Sabores (Melancia / Tropical / Maçã) 2L', 'Baly', 'Energéticos & Isotônicos', '2L', 'Fardo', 6, 0, 42.0, 11.0, 8, 'Baly Brasil', 'Galpão Principal', 10, 240, '7898947751018'],
+  ['Energético Extra Power Lata 473ml', 'Extra Power', 'Energéticos & Isotônicos', '473ml', 'Caixa', 12, 0, 54.0, 7.0, 6, 'Globalbev', 'Galpão Principal', 6, 200, '7898916601010'],
+  ['Energético Vulcano 2L', 'Vulcano', 'Energéticos & Isotônicos', '2L', 'Fardo', 6, 0, 45.0, 12.0, 4, 'Solar', 'Galpão Principal', 5, 240, '7898952110015'],
+  ['Bebida Energética Guaramix 290ml', 'Guaramix', 'Energéticos & Isotônicos', '290ml', 'Caixa', 12, 0, 30.0, 4.0, 6, 'Guaramix', 'Galpão Principal', 6, 180, '7898905410018'],
+  ['Suco Tampico Frutas Cítricas 2L', 'Tampico', 'Sucos & Chás', '2L', 'Fardo', 6, 0, 36.0, 9.0, 4, 'Tampico', 'Galpão Principal', 4, 150, '7896005801017'],
+  ['Água Tônica Antarctica Lata 350ml', 'Antarctica', 'Refrigerantes', '350ml', 'Pack', 12, 0, 33.6, 4.5, 6, 'Ambev', 'Galpão Principal', 6, 180, '7891991000864'],
+  ['Água de Coco Ducoco / Coco Quadrado 200ml', 'Ducoco', 'Águas', '200ml', 'Caixa', 24, 0, 48.0, 3.5, 4, 'Ducoco', 'Galpão Principal', 4, 240, '7896215301017'],
+  ['Suco Del Valle / Nutri Néctar 1L', 'Del Valle / Nutri', 'Sucos & Chás', '1L', 'Caixa', 12, 0, 66.0, 8.5, 4, 'Coca-Cola FEMSA', 'Galpão Principal', 4, 180, '7894900310016'],
+  ['Suco Lalita Laranja 2L', 'Lalita', 'Sucos & Chás', '2L', 'Fardo', 6, 0, 36.0, 9.0, 4, 'Lalita', 'Galpão Principal', 4, 150, '7898912301013'],
+  ['Refrigerante Guaraná Mineiro 2L', 'Mineiro', 'Refrigerantes', '2L', 'Fardo', 6, 0, 33.0, 8.0, 8, 'Uberlândia Refrescos', 'Galpão Principal', 8, 180, '7896075500018'],
+  ['Refrigerante Fanta Uva 2L', 'Fanta', 'Refrigerantes', '2L', 'Fardo', 6, 0, 38.4, 8.9, 6, 'Coca-Cola FEMSA', 'Galpão Principal', 6, 165, '7894900041514'],
+  ['Refrigerante Sprite 2L', 'Sprite', 'Refrigerantes', '2L', 'Fardo', 6, 0, 38.4, 8.9, 6, 'Coca-Cola FEMSA', 'Galpão Principal', 6, 165, '7894900051513'],
+  ['Água Mineral Ibiá sem Gás 500ml', 'Ibiá', 'Águas', '500ml', 'Fardo', 12, 0, 12.0, 2.5, 10, 'Ibiá', 'Galpão Reserva / Paletes', 12, 300, '7898911220018'],
+  ['Whisky Jack Daniel\'s Tennessee Apple 1L', 'Jack Daniel\'s', 'Whiskies & Destilados', '1L', 'Unidade', 1, 0, 118.0, 165.0, 2, 'Brown-Forman', 'Adega, Whiskies & Doses', 3, 1000, '5099873001479'],
+  ['Whisky Black Stone 1L', 'Black Stone', 'Whiskies & Destilados', '1L', 'Unidade', 1, 0, 32.0, 48.0, 2, 'CRS Brands', 'Adega, Whiskies & Doses', 3, 900, '7896001305014'],
+  ['Whisky Natu Nobilis 1L', 'Natu Nobilis', 'Whiskies & Destilados', '1L', 'Unidade', 1, 0, 38.0, 55.0, 2, 'Pernod Ricard', 'Adega, Whiskies & Doses', 3, 900, '7891050001016'],
+  ['Conhaque Presidente 900ml', 'Presidente', 'Whiskies & Destilados', '900ml', 'Caixa', 12, 0, 168.0, 20.0, 2, 'Domecq', 'Adega, Whiskies & Doses', 2, 900, '7891050002013'],
+  ['Conhaque Domus 900ml', 'Domus', 'Whiskies & Destilados', '900ml', 'Caixa', 12, 0, 162.0, 19.5, 2, 'Domus', 'Adega, Whiskies & Doses', 2, 900, '7896001306011'],
+  ['Conhaque São João da Barra Alcatrão 900ml', 'São João da Barra', 'Whiskies & Destilados', '900ml', 'Caixa', 12, 0, 174.0, 21.0, 2, 'São João da Barra', 'Adega, Whiskies & Doses', 2, 900, '7896001307018'],
+  ['Aperitivo Paratudo 900ml', 'Paratudo', 'Whiskies & Destilados', '900ml', 'Caixa', 12, 0, 156.0, 19.0, 2, 'Cia Müller', 'Adega, Whiskies & Doses', 2, 900, '7896002102018'],
+  ['Aperitivo Catuaba Da Raça / Selvagem 900ml', 'Catuaba', 'Whiskies & Destilados', '900ml', 'Caixa', 12, 0, 144.0, 18.0, 2, 'Arbor', 'Adega, Whiskies & Doses', 2, 900, '7896001308015'],
+  ['Aperitivo Jurupinga Dinalle 975ml', 'Jurupinga', 'Vinhos & Espumantes', '975ml', 'Caixa', 6, 0, 114.0, 26.0, 2, 'Dinalle', 'Adega, Whiskies & Doses', 2, 720, '7896001309012'],
+  ['Licor Ballena Morango com Tequila 750ml', 'Ballena', 'Whiskies & Destilados', '750ml', 'Unidade', 1, 0, 95.0, 135.0, 2, 'Ballena', 'Adega, Whiskies & Doses', 3, 900, '7898965441014'],
+  ['Licor 43 Cuarenta y Tres 700ml', 'Licor 43', 'Whiskies & Destilados', '700ml', 'Unidade', 1, 0, 115.0, 155.0, 2, 'Zamora', 'Adega, Whiskies & Doses', 2, 1000, '8410261201016'],
+  ['Licor Don Cream 750ml', 'Don Cream', 'Whiskies & Destilados', '750ml', 'Unidade', 1, 0, 48.0, 68.0, 2, 'Don Cream', 'Adega, Whiskies & Doses', 3, 900, '7898965442011'],
+  ['Aperol 750ml', 'Aperol', 'Whiskies & Destilados', '750ml', 'Unidade', 1, 0, 49.0, 69.0, 2, 'Campari Group', 'Adega, Whiskies & Doses', 2, 900, '8002230001015'],
+  ['Rum Montilla Carta Ouro 1L', 'Montilla', 'Whiskies & Destilados', '1L', 'Caixa', 12, 0, 312.0, 36.0, 2, 'Pernod Ricard', 'Adega, Whiskies & Doses', 2, 950, '7891050003010'],
+  ['Gin Rock\'s (Original / Green Apple / Watermelon) 1L', 'Rock\'s', 'Whiskies & Destilados', '1L', 'Caixa', 6, 0, 168.0, 38.0, 2, 'CRS Brands', 'Adega, Whiskies & Doses', 2, 900, '7896001310018'],
+  ['Gin Intencion Sabores 900ml', 'Intencion', 'Whiskies & Destilados', '900ml', 'Caixa', 6, 0, 132.0, 30.0, 2, 'Intencion', 'Adega, Whiskies & Doses', 2, 900, '7896001311015'],
+  ['Vodka Orloff 1L', 'Orloff', 'Whiskies & Destilados', '1L', 'Caixa', 12, 0, 348.0, 40.0, 2, 'Pernod Ricard', 'Adega, Whiskies & Doses', 2, 900, '7891050004017'],
+  ['Vodka Kriskof 900ml', 'Kriskof', 'Whiskies & Destilados', '900ml', 'Caixa', 12, 0, 168.0, 20.0, 2, 'Kriskof', 'Adega, Whiskies & Doses', 2, 900, '7896001312012'],
+  ['Vinho Pérgola Tinto Suave 1L', 'Pérgola', 'Vinhos & Espumantes', '1L', 'Caixa', 6, 0, 114.0, 26.0, 4, 'Campestre', 'Adega, Whiskies & Doses', 4, 720, '7896248600018'],
+  ['Vinho Cantina da Serra 1,5L', 'Cantina da Serra', 'Vinhos & Espumantes', '1,5L', 'Caixa', 6, 0, 108.0, 25.0, 3, 'Cantina da Serra', 'Adega, Whiskies & Doses', 3, 720, '7896248601015'],
+  ['Cachaça Salinas Tradicional 600ml', 'Salinas', 'Whiskies & Destilados', '600ml', 'Unidade', 1, 0, 42.0, 58.0, 2, 'Salinas', 'Adega, Whiskies & Doses', 3, 1000, '7898212040012'],
+  ['Cachaça Caninha Sertaneja 965ml', 'Sertaneja', 'Whiskies & Destilados', '965ml', 'Caixa', 12, 0, 114.0, 14.0, 2, 'Sertaneja', 'Adega, Whiskies & Doses', 2, 900, '7896002103015'],
+  ['Cachaça Pitú Lata 350ml', 'Pitú', 'Whiskies & Destilados', '350ml', 'Caixa', 12, 0, 48.0, 6.0, 4, 'Pitú', 'Adega, Whiskies & Doses', 4, 900, '7896023000017'],
+  ['Cachaça Bananinha / Mineira do Sul 900ml', 'Bananinha', 'Whiskies & Destilados', '900ml', 'Caixa', 6, 0, 120.0, 28.0, 2, 'Mineira do Sul', 'Adega, Whiskies & Doses', 2, 900, '7898912310015'],
+  ['Corote Sabores (Morango / Blueberry / Limão) 500ml', 'Corote', 'Doses & Drinks', '500ml', 'Fardo', 12, 0, 42.0, 5.5, 4, 'Missiato', 'Adega, Whiskies & Doses', 5, 365, '7896002104012'],
+  ['Dose Serrana Sabores (Canela / Abacaxi / Coco) 50ml', 'Dose Serrana', 'Doses & Drinks', '50ml', 'Garrafa (20 doses)', 20, 0, 35.0, 4.0, 2, 'Serrana', 'Adega, Whiskies & Doses', 3, 720, '7898357410046'],
+  ['Carvão de Coco Narguilé Coconut Smoke 250g', 'Coconut Smoke', 'Cigarros & Tabacaria', '250g', 'Caixa', 10, 0, 95.0, 15.0, 2, 'Coconut Smoke', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 1500, '7898959124015'],
+  ['Essência Narguilé Ziggy / Zomo 50g', 'Ziggy / Zomo', 'Cigarros & Tabacaria', '50g', 'Display', 10, 0, 85.0, 13.0, 2, 'Tabacaria Nacional', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 720, '7898959125012'],
+  ['Cigarro de Palha Souza Paiol / Selva — Carteira (20 un)', 'Souza Paiol', 'Cigarros & Tabacaria', '20 un', 'Pacote (10 maços)', 10, 0, 140.0, 18.0, 2, 'Souza Paiol', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 720, '7898912346014'],
+  ['Wafer Parati Minueto Chocolate / Brigadeiro 115g', 'Parati', 'Biscoitos & Bolachas', '115g', 'Caixa', 16, 0, 38.4, 3.8, 2, 'Kellogg / Parati', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 180, '7896003701014'],
+  ['Cup Noodles Nissin Carne / Yakissoba / Legumes 69g', 'Nissin', 'Miojos & Massas Rápidas', '69g', 'Caixa', 12, 0, 48.0, 5.99, 2, 'Nissin Foods', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 200, '7891079013045'],
+  ['Miojo Nissin Turma da Mônica 85g', 'Nissin', 'Miojos & Massas Rápidas', '85g', 'Fardo', 24, 0, 48.0, 2.99, 2, 'Nissin Foods', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 180, '7891079000236'],
+  ['Bala / Pirulito Blong / Freegells / Gud\'s Ball (Unidade)', 'Peccin / Riclan', 'Chocolates & Doces', '1 un', 'Pacote', 50, 0, 18.0, 0.75, 2, 'Peccin / Riclan', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 300, '7896058501018'],
+  ['Doce em Pote (Cocada / Banana / Pé de Moleque / Fondant) un', 'Doce Mais / Clamel', 'Chocolates & Doces', '1 un', 'Pote', 24, 0, 36.0, 2.50, 2, 'Doce Mais', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 180, '7898912347011']
 ];
 
 function normChaveProd(s) {
@@ -1172,11 +1234,14 @@ function send(res, code, obj, extra) {
 async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
+  if (!process.env.ALLOW_IFRAME) {
+    res.setHeader('X-Frame-Options', 'DENY');
+  }
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
   res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
-  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
+  const fa = process.env.ALLOW_IFRAME ? "'self' http://localhost:* http://127.0.0.1:* http://192.168.* https://*.streamlit.app" : "'none'";
+  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* http://192.168.*; frame-ancestors " + fa + "; object-src 'none'; base-uri 'self'");
 
   let pathname = '/';
   try { pathname = new URL(req.url, 'http://x').pathname; } catch (_) {}
