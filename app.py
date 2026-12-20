@@ -30,7 +30,8 @@ st.set_page_config(
 st.markdown("""
     <style>
         #MainMenu, header, footer, [data-testid="stHeader"], [data-testid="stToolbar"],
-        [data-testid="stDecoration"], [data-testid="stStatusWidget"], .stAppDeployButton,
+        [data-testid="stDecoration"], [data-testid="stStatusWidget"], [data-testid="stBottom"],
+        [data-testid="stBottomBlockContainer"], .stAppDeployButton,
         div[class*="viewerBadge"], div[class*="profileContainer"],
         [data-testid="manage-app-button"], div[class*="terminalButton"],
         [data-testid="StyledFullScreenButton"], button[title="View fullscreen"], [data-testid="stFooter"],
@@ -38,6 +39,21 @@ st.markdown("""
             display: none !important;
             visibility: hidden !important;
             height: 0 !important;
+            min-height: 0 !important;
+            max-height: 0 !important;
+            overflow: hidden !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], .main {
+            background: #1c1917 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow-x: hidden !important;
+        }
+        .block-container, [data-testid="stMainBlockContainer"] {
+            padding-top: 0.75rem !important;
+            padding-bottom: 0.75rem !important;
         }
     </style>
 """, unsafe_allow_html=True)
@@ -635,7 +651,8 @@ def _inicializar_supabase_storage(sync_token: str, tenant_app_key: str = APP_KEY
 # Remove margens do Streamlit para o app ocupar 100% da tela (responsivo no celular e PC)
 st.markdown("""
     <style>
-        #MainMenu, header, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] {
+        #MainMenu, header, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
+        [data-testid="stBottom"], [data-testid="stBottomBlockContainer"] {
             display: none !important;
             height: 0 !important;
         }
@@ -646,27 +663,44 @@ st.markdown("""
             overflow: hidden !important;
             margin: 0 !important;
             padding: 0 !important;
-            background: #f5f5f4 !important;
-        }
-        [data-testid="stBottom"], [data-testid="stBottomBlockContainer"] {
-            display: none !important;
-            height: 0 !important;
-        }
-        [data-testid="stVerticalBlock"] {
-            gap: 0 !important;
-            row-gap: 0 !important;
+            background: #1c1917 !important;
         }
         .block-container, [data-testid="stMainBlockContainer"] {
             padding: 0 !important;
             margin: 0 !important;
             max-width: 100% !important;
             width: 100% !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            overflow: hidden !important;
         }
-        [data-testid="stElementContainer"], [data-testid="stIFrame"] {
+        [data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"],
+        [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {
+            display: flex !important;
+            flex-direction: column !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            gap: 0 !important;
+            row-gap: 0 !important;
+            overflow: hidden !important;
+        }
+        [data-testid="stElementContainer"] {
             width: 100% !important;
             max-width: 100vw !important;
             margin: 0 !important;
             padding: 0 !important;
+            flex: 0 0 auto !important;
+        }
+        [data-testid="stElementContainer"]:has(iframe[srcdoc]),
+        [data-testid="stIFrame"]:has(iframe[srcdoc]) {
+            flex: 1 1 0% !important;
+            min-height: 0 !important;
+            height: 100% !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
         }
         iframe[height="0"], iframe[src*="cookie"] {
             height: 0 !important;
@@ -677,9 +711,10 @@ st.markdown("""
             border: none !important;
             width: 100% !important;
             max-width: 100vw !important;
-            height: calc(100dvh - 48px) !important;
+            height: 100% !important;
             min-height: 0 !important;
             display: block !important;
+            background: #f5f5f4 !important;
         }
         div[data-testid="stHorizontalBlock"] {
             padding: 4px 12px !important;
@@ -687,6 +722,19 @@ st.markdown("""
             color: #fafaf9 !important;
             align-items: center !important;
             margin: 0 !important;
+            flex-wrap: nowrap !important;
+            flex: 0 0 auto !important;
+        }
+        @media (max-width: 640px) {
+            div[data-testid="stHorizontalBlock"] {
+                padding: 4px 8px !important;
+                gap: 6px !important;
+            }
+            div[data-testid="stHorizontalBlock"] button {
+                padding: 2px 8px !important;
+                font-size: 12px !important;
+                min-height: 30px !important;
+            }
         }
         div[data-testid="stHorizontalBlock"] button {
             background-color: #d97706 !important;

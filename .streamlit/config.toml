@@ -5,3 +5,10 @@ enableXsrfProtection = true
 [client]
 showErrorDetails = false
 toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+backgroundColor = "#1c1917"
+secondaryBackgroundColor = "#292524"
+textColor = "#fafaf9"
+primaryColor = "#d97706"
