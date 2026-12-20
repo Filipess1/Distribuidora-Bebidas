@@ -10,7 +10,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 from sqlalchemy import create_engine, text
 
-from licencas import CATALOGO_APPS, validar_licenca
+from licencas import CATALOGO_APPS, renderizar_recuperacao_acesso_app, validar_licenca
 
 try:
     import extra_streamlit_components as stx
@@ -244,12 +244,13 @@ def _limpar_licenca_salva_local():
 
 def _pins_da_licenca(res_lic: dict) -> dict:
     lic = res_lic.get("licenca", {})
-    if lic.get("is_master") or lic.get("chave") == CATALOGO_APPS[APP_KEY]["chave_mestre"]:
+    if not lic.get("pin_customizado") and (lic.get("is_master") or lic.get("chave") == CATALOGO_APPS[APP_KEY]["chave_mestre"]):
         return _obter_pins_por_perfil()
+    base = _obter_pins_por_perfil() if (lic.get("is_master") or lic.get("chave") == CATALOGO_APPS[APP_KEY]["chave_mestre"]) else {"ceo": "1234", "gerente": "2222", "vendedor": "1111"}
     return {
-        "ceo": str(lic.get("pin_ceo") or "1234"),
-        "gerente": str(lic.get("pin_gerente") or "2222"),
-        "vendedor": str(lic.get("pin_operador") or "1111"),
+        "ceo": str(lic.get("pin_ceo") if lic.get("pin_customizado") else base["ceo"]),
+        "gerente": str(lic.get("pin_gerente") if lic.get("pin_customizado") else base["gerente"]),
+        "vendedor": str(lic.get("pin_operador") if lic.get("pin_customizado") else base["vendedor"]),
     }
 
 
@@ -418,6 +419,12 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
                                 st.error("🔒 Limite de 5 tentativas excedido. Acesso bloqueado globalmente por 5 minutos.")
                             else:
                                 st.error(f"PIN incorreto ({tentativas}/5 tentativas).")
+        renderizar_recuperacao_acesso_app(
+            APP_KEY,
+            chave_ativa or chave_padrao,
+            "db_login_rec",
+            permitir_escolher_perfil=True,
+        )
     st.stop()
 
 

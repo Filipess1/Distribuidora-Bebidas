@@ -3,6 +3,8 @@ import hmac
 import json
 import os
 import secrets
+import smtplib
+from email.message import EmailMessage
 from zoneinfo import ZoneInfo
 
 import streamlit as st
@@ -66,7 +68,79 @@ def _agora_str() -> str:
         return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
+CONFIG_MASTER_KEY = "__CONFIG_MASTER_ADMIN__"
+
+
+def _caminho_master_pin_local() -> str:
+    return os.path.join(os.path.dirname(_caminho_json_local()), "master_admin_pin.json")
+
+
+def _carregar_config_master() -> dict:
+    cfg = {}
+    caminho_pin = _caminho_master_pin_local()
+    if os.path.exists(caminho_pin):
+        try:
+            with open(caminho_pin, "r", encoding="utf-8") as f:
+                d = json.load(f)
+                if isinstance(d, dict):
+                    cfg.update(d)
+        except Exception:
+            pass
+
+    engine = _obter_engine_licencas()
+    if engine and _garantir_tabela_supabase(engine):
+        try:
+            with engine.begin() as conn:
+                row = conn.execute(
+                    text("SELECT dados FROM public.app_licencas_saas WHERE chave = :c"),
+                    {"c": CONFIG_MASTER_KEY},
+                ).fetchone()
+                if row:
+                    d = row[0] if isinstance(row[0], dict) else json.loads(row[0])
+                    if isinstance(d, dict):
+                        cfg.update(d)
+        except Exception:
+            pass
+    return cfg
+
+
+def _salvar_config_master(novos_dados: dict):
+    cfg = _carregar_config_master()
+    cfg.update(novos_dados)
+    cfg["updated_at"] = _agora_str()
+
+    caminho_pin = _caminho_master_pin_local()
+    try:
+        os.makedirs(os.path.dirname(caminho_pin), exist_ok=True)
+        with open(caminho_pin, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+    engine = _obter_engine_licencas()
+    if engine and _garantir_tabela_supabase(engine):
+        try:
+            with engine.begin() as conn:
+                conn.execute(
+                    text("""
+                        INSERT INTO public.app_licencas_saas (chave, app_base, dados, updated_at)
+                        VALUES (:c, 'system_config', CAST(:d AS jsonb), now())
+                        ON CONFLICT (chave) DO UPDATE SET
+                            dados = EXCLUDED.dados,
+                            updated_at = now()
+                    """),
+                    {"c": CONFIG_MASTER_KEY, "d": json.dumps(cfg, ensure_ascii=False)},
+                )
+        except Exception:
+            pass
+
+
 def _obter_master_pin() -> str:
+    cfg = _carregar_config_master()
+    p = str(cfg.get("master_pin") or "").strip()
+    if p:
+        return p
+
     try:
         pin = st.secrets.get("MASTER_ADMIN_PIN", "")
         if pin:
@@ -74,6 +148,70 @@ def _obter_master_pin() -> str:
     except Exception:
         pass
     return os.environ.get("MASTER_ADMIN_PIN", "2026").strip() or "2026"
+
+
+def _salvar_master_pin(nova_senha: str):
+    nova_limpa = str(nova_senha or "").strip()
+    if len(nova_limpa) < 4:
+        raise ValueError("A nova senha deve ter pelo menos 4 caracteres.")
+    _salvar_config_master({"master_pin": nova_limpa})
+
+
+def _obter_smtp_config() -> dict:
+    cfg = _carregar_config_master()
+    def _pick(key: str, default: str = "") -> str:
+        v = str(cfg.get(key.lower()) or "").strip()
+        if v:
+            return v
+        try:
+            sv = st.secrets.get(key, "")
+            if sv:
+                return str(sv).strip()
+        except Exception:
+            pass
+        return os.environ.get(key, default).strip() or default
+
+    return {
+        "host": _pick("SMTP_HOST", "smtp.gmail.com"),
+        "port": int(_pick("SMTP_PORT", "587") or 587),
+        "user": _pick("SMTP_USER", ""),
+        "password": _pick("SMTP_PASS", ""),
+        "recovery_email": _pick("RECOVERY_EMAIL", ""),
+    }
+
+
+def enviar_codigo_recuperacao_email(destinatario: str, nome_sistema: str, codigo: str) -> tuple[bool, str]:
+    smtp_cfg = _obter_smtp_config()
+    if not smtp_cfg["user"] or not smtp_cfg["password"]:
+        return False, (
+            "Envio SMTP ainda não configurado. Configure o remetente SMTP (ex.: Gmail + Senha de App) "
+            "na aba '🔐 Segurança & Alterar Senha' do Gerenciador de Licenças ou em `.streamlit/secrets.toml` "
+            "(`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`)."
+        )
+    try:
+        msg = EmailMessage()
+        msg["Subject"] = f"[{nome_sistema}] Código de Recuperação de Acesso: {codigo}"
+        msg["From"] = smtp_cfg["user"]
+        msg["To"] = destinatario
+        msg.set_content(
+            f"Olá,\n\n"
+            f"Você solicitou a recuperação de acesso para: {nome_sistema}.\n\n"
+            f"Seu código de verificação é: {codigo}\n"
+            f"Este código expira em 10 minutos.\n\n"
+            f"Se você não solicitou esta alteração, ignore este e-mail."
+        )
+        if smtp_cfg["port"] == 465:
+            with smtplib.SMTP_SSL(smtp_cfg["host"], smtp_cfg["port"], timeout=15) as server:
+                server.login(smtp_cfg["user"], smtp_cfg["password"])
+                server.send_message(msg)
+        else:
+            with smtplib.SMTP(smtp_cfg["host"], smtp_cfg["port"], timeout=15) as server:
+                server.starttls()
+                server.login(smtp_cfg["user"], smtp_cfg["password"])
+                server.send_message(msg)
+        return True, f"Código de recuperação enviado para {destinatario}! Verifique sua caixa de entrada e spam."
+    except Exception as exc:
+        return False, f"Falha ao enviar e-mail SMTP: {exc}"
 
 
 def _obter_whatsapp_suporte() -> str:
@@ -437,11 +575,46 @@ def renderizar_painel_admin_licencas(app_base_padrao: str = "distribuidora_bebid
                     st.rerun()
                 else:
                     st.error("Senha Mestre incorreta.")
+        with st.expander("📧 Esqueci a Senha Mestre — Recuperar por E-mail", expanded=False):
+            smtp_cfg = _obter_smtp_config()
+            rec_email_cfg = smtp_cfg.get("recovery_email", "").strip().lower()
+            email_rec = st.text_input("Digite o e-mail de recuperação cadastrado:", key=f"rec_adm_mail_{chave_prefixo_ui}")
+            if st.button("Enviar código de recuperação", use_container_width=True, key=f"btn_rec_adm_{chave_prefixo_ui}"):
+                em_limpo = email_rec.strip().lower()
+                if not em_limpo:
+                    st.warning("Informe o e-mail cadastrado.")
+                elif not rec_email_cfg or em_limpo != rec_email_cfg:
+                    st.error("E-mail não corresponde ao e-mail de recuperação cadastrado para o administrador.")
+                else:
+                    cod = str(secrets.randbelow(900000) + 100000)
+                    ok_mail, msg_mail = enviar_codigo_recuperacao_email(em_limpo, "Gerenciador de Licenças", cod)
+                    if ok_mail:
+                        st.session_state[f"_otp_adm_{chave_prefixo_ui}"] = {"cod": cod, "exp": datetime.datetime.now().timestamp() + 600}
+                        st.success(msg_mail)
+                    else:
+                        st.error(msg_mail)
+            otp_state = st.session_state.get(f"_otp_adm_{chave_prefixo_ui}")
+            if otp_state:
+                cod_in = st.text_input("Código de 6 dígitos recebido:", key=f"otp_in_adm_{chave_prefixo_ui}")
+                nova_pw_rec = st.text_input("Nova Senha Mestre:", type="password", key=f"new_pw_rec_{chave_prefixo_ui}")
+                if st.button("Confirmar Nova Senha", type="primary", use_container_width=True, key=f"btn_conf_rec_{chave_prefixo_ui}"):
+                    if datetime.datetime.now().timestamp() > otp_state["exp"]:
+                        st.session_state.pop(f"_otp_adm_{chave_prefixo_ui}", None)
+                        st.error("Código expirado. Solicite um novo código.")
+                    elif not hmac.compare_digest(cod_in.strip(), otp_state["cod"]):
+                        st.error("Código inválido.")
+                    elif len(nova_pw_rec.strip()) < 4:
+                        st.warning("A nova senha deve ter pelo menos 4 caracteres.")
+                    else:
+                        _salvar_master_pin(nova_pw_rec.strip())
+                        st.session_state.pop(f"_otp_adm_{chave_prefixo_ui}", None)
+                        st.success("✅ Senha Mestre redefinida! Já pode acessar o painel com a nova senha.")
         return
 
-    aba_gerar, aba_gerenciar = st.tabs([
+    aba_gerar, aba_gerenciar, aba_seguranca = st.tabs([
         "➕ Gerar Nova Licença para Cliente",
         "📋 Gerenciar Clientes, Renovações e Bloqueios",
+        "🔐 Segurança & Alterar Senha",
     ])
 
     with aba_gerar:
@@ -557,7 +730,9 @@ def renderizar_painel_admin_licencas(app_base_padrao: str = "distribuidora_bebid
 
         lista = [
             v for v in licencas.values()
-            if filtro_app == "TODOS" or v.get("app_base") == filtro_app
+            if isinstance(v, dict)
+            and v.get("chave") != CONFIG_MASTER_KEY
+            and (filtro_app == "TODOS" or v.get("app_base") == filtro_app)
         ]
         lista.sort(key=lambda x: (not x.get("is_master", False), x.get("expira_em", "")))
 
@@ -633,3 +808,128 @@ def renderizar_painel_admin_licencas(app_base_padrao: str = "distribuidora_bebid
                         if st.button("🔒 Fechar Painel", key=f"lock_{ch}_{chave_prefixo_ui}", use_container_width=True):
                             st.session_state[sess_key] = False
                             st.rerun()
+                with st.expander(f"🔑 Alterar Senhas / PINs de {ch}", expanded=False):
+                    cp1, cp2, cp3, cp4 = st.columns([1, 1, 1, 1])
+                    with cp1:
+                        novo_ceo = st.text_input("PIN CEO:", value=str(item.get("pin_ceo", "1234")), max_chars=12, key=f"edit_ceo_{ch}_{chave_prefixo_ui}")
+                    with cp2:
+                        novo_ger = st.text_input("PIN Gerente:", value=str(item.get("pin_gerente", "2222")), max_chars=12, key=f"edit_ger_{ch}_{chave_prefixo_ui}")
+                    with cp3:
+                        novo_op = st.text_input("PIN Operador:", value=str(item.get("pin_operador", "1111")), max_chars=12, key=f"edit_op_{ch}_{chave_prefixo_ui}")
+                    with cp4:
+                        st.write("")
+                        st.write("")
+                        if st.button("💾 Salvar PINs", key=f"save_pins_{ch}_{chave_prefixo_ui}", use_container_width=True):
+                            item["pin_ceo"] = novo_ceo.strip() or "1234"
+                            item["pin_gerente"] = novo_ger.strip() or "2222"
+                            item["pin_operador"] = novo_op.strip() or "1111"
+                            salvar_licenca(item)
+                            st.success(f"PINs de {ch} atualizados!")
+                            st.rerun()
+
+    with aba_seguranca:
+        st.subheader("🔐 Alterar Senha Mestre do Gerenciador de Licenças")
+        st.caption("Esta senha protege o acesso ao Gerenciador de Licenças (padrão inicial: 2026).")
+        with st.form(f"form_alterar_senha_mestre_{chave_prefixo_ui}"):
+            senha_atual = st.text_input("Senha Atual:", type="password", key=f"cur_pw_{chave_prefixo_ui}")
+            nova_senha = st.text_input("Nova Senha (mínimo 4 caracteres):", type="password", key=f"new_pw_{chave_prefixo_ui}")
+            confirmar_senha = st.text_input("Confirmar Nova Senha:", type="password", key=f"conf_pw_{chave_prefixo_ui}")
+            salvar_pw = st.form_submit_button("💾 Salvar Nova Senha Mestre", type="primary", use_container_width=True)
+
+            if salvar_pw:
+                if not hmac.compare_digest(senha_atual.strip(), _obter_master_pin()):
+                    st.error("A senha atual está incorreta.")
+                elif len(nova_senha.strip()) < 4:
+                    st.warning("A nova senha deve ter pelo menos 4 caracteres.")
+                elif nova_senha.strip() != confirmar_senha.strip():
+                    st.error("A nova senha e a confirmação não coincidem.")
+                else:
+                    _salvar_master_pin(nova_senha.strip())
+                    st.success("✅ Senha Mestre alterada com sucesso! Use a nova senha no próximo acesso.")
+
+        st.divider()
+        st.subheader("📧 E-mail de Recuperação & Servidor SMTP")
+        st.caption("Configure o e-mail de recuperação do administrador e os dados SMTP (ex.: Gmail com Senha de App) para enviar códigos de recuperação.")
+        smtp_atual = _obter_smtp_config()
+        with st.form(f"form_smtp_rec_{chave_prefixo_ui}"):
+            rec_mail_in = st.text_input("E-mail de Recuperação do Administrador:", value=smtp_atual.get("recovery_email", ""), placeholder="seuemail@gmail.com")
+            cs1, cs2 = st.columns([3, 1])
+            with cs1:
+                smtp_host_in = st.text_input("Servidor SMTP:", value=smtp_atual.get("host", "smtp.gmail.com"))
+            with cs2:
+                smtp_port_in = st.number_input("Porta:", min_value=1, max_value=65535, value=int(smtp_atual.get("port", 587)))
+            cs3, cs4 = st.columns(2)
+            with cs3:
+                smtp_user_in = st.text_input("E-mail Remetente (SMTP User):", value=smtp_atual.get("user", ""), placeholder="seuemail@gmail.com")
+            with cs4:
+                smtp_pass_in = st.text_input("Senha de App SMTP:", value=smtp_atual.get("password", ""), type="password")
+            if st.form_submit_button("💾 Salvar E-mail e Config. SMTP", use_container_width=True):
+                _salvar_config_master({
+                    "recovery_email": rec_mail_in.strip().lower(),
+                    "smtp_host": smtp_host_in.strip() or "smtp.gmail.com",
+                    "smtp_port": str(int(smtp_port_in)),
+                    "smtp_user": smtp_user_in.strip(),
+                    "smtp_pass": smtp_pass_in.strip(),
+                })
+                st.success("✅ E-mail de recuperação e configurações SMTP salvos com sucesso!")
+
+
+def renderizar_recuperacao_acesso_app(app_base: str, chave_licenca_ativa: str, chave_prefixo_ui: str, permitir_escolher_perfil: bool = True):
+    """Renderiza o expander 'Esqueci meu PIN / Recuperar acesso por e-mail' na tela de login dos apps."""
+    with st.expander("📧 Esqueci meu PIN — Recuperar acesso por e-mail", expanded=False):
+        licencas = carregar_todas_licencas()
+        lic = licencas.get(str(chave_licenca_ativa or "").strip().upper(), {})
+        smtp_cfg = _obter_smtp_config()
+
+        email_lic = str(lic.get("email") or "").strip().lower()
+        email_adm = str(smtp_cfg.get("recovery_email") or "").strip().lower()
+        emails_validos = {e for e in (email_lic, email_adm) if e}
+
+        email_in = st.text_input("E-mail cadastrado para recuperação:", placeholder="seuemail@dominio.com", key=f"rec_app_mail_{chave_prefixo_ui}")
+        if st.button("Enviar código por e-mail", use_container_width=True, key=f"btn_rec_app_{chave_prefixo_ui}"):
+            em = email_in.strip().lower()
+            if not em:
+                st.warning("Informe o seu e-mail.")
+            elif not emails_validos:
+                st.error("Nenhum e-mail de recuperação cadastrado ainda. Cadastre em '🔐 Segurança & Alterar Senha' no Gerenciador de Licenças.")
+            elif em not in emails_validos:
+                st.error("E-mail não reconhecido para esta licença.")
+            else:
+                cod = str(secrets.randbelow(900000) + 100000)
+                nome_sys = CATALOGO_APPS.get(app_base, {}).get("nome", app_base)
+                ok_m, msg_m = enviar_codigo_recuperacao_email(em, nome_sys, cod)
+                if ok_m:
+                    st.session_state[f"_otp_app_{chave_prefixo_ui}"] = {"cod": cod, "exp": datetime.datetime.now().timestamp() + 600}
+                    st.success(msg_m)
+                else:
+                    st.error(msg_m)
+
+        otp_app = st.session_state.get(f"_otp_app_{chave_prefixo_ui}")
+        if otp_app:
+            cod_dig = st.text_input("Código de 6 dígitos recebido no e-mail:", key=f"otp_app_in_{chave_prefixo_ui}")
+            perfil_alvo = "ceo"
+            if permitir_escolher_perfil:
+                perfil_alvo = st.selectbox(
+                    "Qual PIN deseja redefinir?",
+                    options=["ceo", "gerente", "operador"],
+                    format_func=lambda k: {"ceo": "👑 Dono / CEO", "gerente": "💼 Gerente", "operador": "🛒 Vendedor / Operador"}[k],
+                    key=f"otp_app_perf_{chave_prefixo_ui}",
+                )
+            novo_pin = st.text_input("Novo PIN (mínimo 4 dígitos/caracteres):", type="password", key=f"otp_app_pin_{chave_prefixo_ui}")
+            if st.button("Redefinir PIN agora", type="primary", use_container_width=True, key=f"btn_otp_app_save_{chave_prefixo_ui}"):
+                if datetime.datetime.now().timestamp() > otp_app["exp"]:
+                    st.session_state.pop(f"_otp_app_{chave_prefixo_ui}", None)
+                    st.error("Código expirado. Solicite um novo código.")
+                elif not hmac.compare_digest(cod_dig.strip(), otp_app["cod"]):
+                    st.error("Código incorreto.")
+                elif len(novo_pin.strip()) < 4:
+                    st.warning("O novo PIN deve ter pelo menos 4 caracteres.")
+                elif not lic:
+                    st.error("Licença ativa não encontrada.")
+                else:
+                    campo_pin = {"ceo": "pin_ceo", "gerente": "pin_gerente", "operador": "pin_operador"}[perfil_alvo]
+                    lic[campo_pin] = novo_pin.strip()
+                    lic["pin_customizado"] = True
+                    salvar_licenca(lic)
+                    st.session_state.pop(f"_otp_app_{chave_prefixo_ui}", None)
+                    st.success("✅ PIN redefinido com sucesso! Já pode entrar com o novo PIN.")
