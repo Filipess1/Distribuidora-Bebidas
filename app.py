@@ -33,6 +33,7 @@ st.markdown("""
         [data-testid="stDecoration"], [data-testid="stStatusWidget"], .stAppDeployButton,
         div[class*="viewerBadge"], div[class*="profileContainer"],
         [data-testid="manage-app-button"], div[class*="terminalButton"],
+        [data-testid="StyledFullScreenButton"], button[title="View fullscreen"], [data-testid="stFooter"],
         a[href*="github.com"], a[href*="streamlit.io/cloud"], a[href*="share.streamlit.io"] {
             display: none !important;
             visibility: hidden !important;

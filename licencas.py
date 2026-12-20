@@ -54,8 +54,8 @@ def _link_direto_licenca(app_base: str, chave: str) -> str:
     if not base_url:
         return ""
     if app_base == "safe_training_monitor":
-        return f"{base_url}/?embed=true"
-    return f"{base_url}/?lic={chave}&embed=true"
+        return f"{base_url}/?embed=true&embed_options=dark_theme"
+    return f"{base_url}/?lic={chave}&embed=true&embed_options=light_theme"
 
 PLANOS_DIAS = {
     "Teste Grátis (7 Dias)": 7,
