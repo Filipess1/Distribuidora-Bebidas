@@ -665,42 +665,21 @@ st.markdown("""
             padding: 0 !important;
             background: #1c1917 !important;
         }
+        [data-testid="stVerticalBlock"] {
+            gap: 0 !important;
+            row-gap: 0 !important;
+        }
         .block-container, [data-testid="stMainBlockContainer"] {
             padding: 0 !important;
             margin: 0 !important;
             max-width: 100% !important;
             width: 100% !important;
-            height: 100dvh !important;
-            max-height: 100dvh !important;
-            overflow: hidden !important;
         }
-        [data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"],
-        [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {
-            display: flex !important;
-            flex-direction: column !important;
-            height: 100dvh !important;
-            max-height: 100dvh !important;
-            gap: 0 !important;
-            row-gap: 0 !important;
-            overflow: hidden !important;
-        }
-        [data-testid="stElementContainer"] {
+        [data-testid="stElementContainer"], [data-testid="stIFrame"] {
             width: 100% !important;
             max-width: 100vw !important;
             margin: 0 !important;
             padding: 0 !important;
-            flex: 0 0 auto !important;
-        }
-        [data-testid="stElementContainer"]:has(iframe[srcdoc]),
-        [data-testid="stIFrame"]:has(iframe[srcdoc]) {
-            flex: 1 1 0% !important;
-            min-height: 0 !important;
-            height: 100% !important;
-            width: 100% !important;
-            max-width: 100vw !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            overflow: hidden !important;
         }
         iframe[height="0"], iframe[src*="cookie"] {
             height: 0 !important;
@@ -711,7 +690,7 @@ st.markdown("""
             border: none !important;
             width: 100% !important;
             max-width: 100vw !important;
-            height: 100% !important;
+            height: calc(100dvh - 48px) !important;
             min-height: 0 !important;
             display: block !important;
             background: #f5f5f4 !important;
@@ -723,17 +702,24 @@ st.markdown("""
             align-items: center !important;
             margin: 0 !important;
             flex-wrap: nowrap !important;
-            flex: 0 0 auto !important;
+            min-height: 48px !important;
+            max-height: 48px !important;
+            overflow: hidden !important;
         }
         @media (max-width: 640px) {
             div[data-testid="stHorizontalBlock"] {
                 padding: 4px 8px !important;
                 gap: 6px !important;
+                min-height: 44px !important;
+                max-height: 44px !important;
             }
             div[data-testid="stHorizontalBlock"] button {
                 padding: 2px 8px !important;
                 font-size: 12px !important;
                 min-height: 30px !important;
+            }
+            iframe[srcdoc] {
+                height: calc(100dvh - 44px) !important;
             }
         }
         div[data-testid="stHorizontalBlock"] button {
