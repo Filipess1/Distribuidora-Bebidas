@@ -23,26 +23,39 @@ CATALOGO_APPS = {
         "prefixo": "BEB",
         "chave_mestre": "BEB-MESTRE-2026",
         "preco_sugerido": "R$ 147,00/mês",
+        "url": "https://distribuidora-bebidas-xdkkyvdvxngynpdojccjbf.streamlit.app",
     },
     "deposito_alimentos": {
         "nome": "Depósito de Alimentos & Merenda FEFO",
         "prefixo": "ALI",
         "chave_mestre": "ALI-MESTRE-2026",
         "preco_sugerido": "R$ 147,00/mês",
+        "url": "https://deposito-alimentos-wlu6uarcxstmggedvso7nw.streamlit.app",
     },
     "barbearia_app": {
         "nome": "Barbearia Clássica (Agendamento & Gestão)",
         "prefixo": "BARB",
         "chave_mestre": "BARB-MESTRE-2026",
         "preco_sugerido": "R$ 97,00/mês",
+        "url": "https://barbearia-app-ofyes8wqi9x5ucnptk5c39.streamlit.app",
     },
     "safe_training_monitor": {
         "nome": "Safe Training Monitor (STM - Saúde & Treino)",
         "prefixo": "STM",
         "chave_mestre": "STM-MESTRE-2026",
         "preco_sugerido": "R$ 97,00/mês",
+        "url": "https://d8u3lfq2zd9xksxkpy4rul.streamlit.app",
     },
 }
+
+
+def _link_direto_licenca(app_base: str, chave: str) -> str:
+    base_url = CATALOGO_APPS.get(app_base, {}).get("url", "").rstrip("/")
+    if not base_url:
+        return ""
+    if app_base == "safe_training_monitor":
+        return base_url
+    return f"{base_url}/?lic={chave}"
 
 PLANOS_DIAS = {
     "Teste Grátis (7 Dias)": 7,
@@ -706,18 +719,43 @@ def renderizar_painel_admin_licencas(app_base_padrao: str = "distribuidora_bebid
         ult = st.session_state.get(f"ultima_licenca_criada_{chave_prefixo_ui}")
         if ult:
             nome_sistema = CATALOGO_APPS.get(ult["app_base"], {}).get("nome", ult["app_base"])
+            link_direto = _link_direto_licenca(ult["app_base"], ult["chave"])
             msg_whatsapp = (
                 f"🎉 *LICENÇA ATIVADA — {nome_sistema}*\n\n"
                 f"Olá, *{ult['cliente_nome']}*! Seu sistema já está liberado com banco de dados exclusivo.\n\n"
+                f"🌐 *Link de Acesso:* {link_direto}\n"
                 f"🔑 *Chave de Licença:* `{ult['chave']}`\n"
                 f"📅 *Plano:* {ult['plano']} (Válido até {ult['expira_em']})\n"
                 f"👑 *PIN Proprietário (CEO):* `{ult['pin_ceo']}`\n"
                 f"👔 *PIN Gerente:* `{ult['pin_gerente']}`\n"
                 f"🛒 *PIN Operador / Balcão:* `{ult['pin_operador']}`\n\n"
-                f"Basta inserir a Chave de Licença e o seu PIN na tela de entrada!"
+                f"Basta abrir o link acima e informar seu nome e PIN na tela de entrada!"
             )
+            st.markdown("##### 🔗 Link Direto com a Licença (Pronto para Copiar):")
+            st.code(link_direto, language=None)
             st.markdown("##### 📲 Mensagem Pronta para Enviar no WhatsApp do Cliente:")
             st.code(msg_whatsapp, language=None)
+
+            with st.expander(f"🔑 Alterar PINs de {ult['chave']} agora", expanded=False):
+                up1, up2, up3, up4 = st.columns([1, 1, 1, 1])
+                with up1:
+                    u_ceo = st.text_input("PIN CEO:", value=str(ult.get("pin_ceo", "1234")), max_chars=12, key=f"ult_ceo_{chave_prefixo_ui}")
+                with up2:
+                    u_ger = st.text_input("PIN Gerente:", value=str(ult.get("pin_gerente", "2222")), max_chars=12, key=f"ult_ger_{chave_prefixo_ui}")
+                with up3:
+                    u_op = st.text_input("PIN Operador:", value=str(ult.get("pin_operador", "1111")), max_chars=12, key=f"ult_op_{chave_prefixo_ui}")
+                with up4:
+                    st.write("")
+                    st.write("")
+                    if st.button("💾 Atualizar PINs", key=f"ult_save_pins_{chave_prefixo_ui}", use_container_width=True):
+                        ult["pin_ceo"] = u_ceo.strip() or "1234"
+                        ult["pin_gerente"] = u_ger.strip() or "2222"
+                        ult["pin_operador"] = u_op.strip() or "1111"
+                        ult["pin_customizado"] = True
+                        salvar_licenca(ult)
+                        st.session_state[f"ultima_licenca_criada_{chave_prefixo_ui}"] = ult
+                        st.success("PINs atualizados!")
+                        st.rerun()
 
     with aba_gerenciar:
         licencas = carregar_todas_licencas()
@@ -808,7 +846,11 @@ def renderizar_painel_admin_licencas(app_base_padrao: str = "distribuidora_bebid
                         if st.button("🔒 Fechar Painel", key=f"lock_{ch}_{chave_prefixo_ui}", use_container_width=True):
                             st.session_state[sess_key] = False
                             st.rerun()
-                with st.expander(f"🔑 Alterar Senhas / PINs de {ch}", expanded=False):
+                with st.expander(f"🔗 Link Direto & Alterar PINs de {ch}", expanded=False):
+                    _link_cli = _link_direto_licenca(item.get("app_base", ""), ch)
+                    if _link_cli:
+                        st.caption("🔗 Link direto com a licença (envie para o cliente):")
+                        st.code(_link_cli, language=None)
                     cp1, cp2, cp3, cp4 = st.columns([1, 1, 1, 1])
                     with cp1:
                         novo_ceo = st.text_input("PIN CEO:", value=str(item.get("pin_ceo", "1234")), max_chars=12, key=f"edit_ceo_{ch}_{chave_prefixo_ui}")
