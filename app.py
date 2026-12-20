@@ -120,8 +120,8 @@ _keepalive_info = _iniciar_keepalive_24x7()
 
 @st.cache_resource(show_spinner=False)
 def _controle_forca_bruta_global():
-    """Estado global no servidor para bloquear força bruta mesmo abrindo abas anônimas."""
-    return {"lock": threading.Lock(), "falhas": 0, "bloqueado_ate": 0.0}
+    """Estado de bloqueio por força bruta isolado por Chave de Licença (uma licença não bloqueia as outras)."""
+    return {"lock": threading.Lock(), "por_licenca": {}}
 
 
 def _obter_pins_por_perfil() -> dict:
@@ -342,14 +342,6 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
             cookie_manager.delete(COOKIE_NOME, key="del_db_cookie_inv")
 
     guard = _controle_forca_bruta_global()
-    with guard["lock"]:
-        bloqueado_ate = guard["bloqueado_ate"]
-
-    agora = time.time()
-    if agora < bloqueado_ate:
-        restante = int(bloqueado_ate - agora) + 1
-        st.error(f"🔒 Muitas tentativas incorretas. Sistema bloqueado por {restante}s.")
-        st.stop()
 
     # Verifica se já existe uma licença válida salva (sessão, URL, cookie ou arquivo local)
     chave_ativa = (
@@ -366,6 +358,23 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
         if cookie_manager and cookie_lic_token:
             cookie_manager.delete(COOKIE_LIC_NOME, key="del_db_lic_inv")
         st.warning(f"⛔ {res_lic_ativa.get('motivo', 'Sua licença venceu ou foi bloqueada. Informe uma nova chave abaixo.')}")
+
+    chave_guard = (res_lic_ativa["licenca"]["chave"] if licenca_ja_ok else (raw_lic_param if raw_lic_param and raw_lic_param != "TROCAR" else "")).strip().upper()
+    if chave_guard:
+        with guard["lock"]:
+            estado_lic = guard["por_licenca"].setdefault(chave_guard, {"falhas": 0, "bloqueado_ate": 0.0})
+            bloqueado_ate = estado_lic["bloqueado_ate"]
+        agora = time.time()
+        if agora < bloqueado_ate:
+            restante = int(bloqueado_ate - agora) + 1
+            st.error(f"🔒 Muitas tentativas incorretas para a licença **{chave_guard}**. Acesso bloqueado por {restante}s.")
+            if st.button("🔄 Entrar com outra Chave de Licença", key="btn_trocar_lic_bloq_db"):
+                st.session_state.pop("licenca_chave", None)
+                _limpar_licenca_salva_local()
+                if cookie_manager and cookie_lic_token:
+                    cookie_manager.delete(COOKIE_LIC_NOME, key="del_db_lic_bloq")
+                st.rerun()
+            st.stop()
 
     _, col_centro, _ = st.columns([1, 1.5, 1])
     with col_centro:
@@ -404,37 +413,45 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
                     if perfil == "vendedor" and not nome_limpo:
                         st.warning("Informe seu nome para identificar suas vendas.")
                     else:
-                        pin_correto = pins.get(perfil, "")
-                        if pin_digitado and hmac.compare_digest(pin_digitado.strip(), pin_correto):
-                            with guard["lock"]:
-                                guard["falhas"] = 0
-                                guard["bloqueado_ate"] = 0.0
-                            if not nome_limpo:
-                                nome_limpo = "Dono / CEO" if perfil == "ceo" else "Gerente"
-                            chave_ok = res_lic["licenca"]["chave"]
-                            _gravar_licenca_salva_local(chave_ok)
-                            st.session_state["pin_autenticado"] = True
-                            st.session_state["nivel_acesso"] = perfil
-                            st.session_state["operador_nome"] = nome_limpo
-                            st.session_state["licenca_chave"] = chave_ok
-                            st.session_state["_salvar_cookie"] = _criar_cookie_sessao(perfil, nome_limpo, chave_ok)
-                            st.session_state["_salvar_lic_cookie"] = _criar_cookie_licenca(chave_ok)
-                            st.session_state.pop("_cookie_invalido", None)
-                            st.session_state.pop("_logout_pendente", None)
-                            st.rerun()
+                        chave_alvo = res_lic["licenca"]["chave"].strip().upper()
+                        with guard["lock"]:
+                            estado_lic = guard["por_licenca"].setdefault(chave_alvo, {"falhas": 0, "bloqueado_ate": 0.0})
+                            bloq_alvo = estado_lic["bloqueado_ate"]
+                        if time.time() < bloq_alvo:
+                            rest_alvo = int(bloq_alvo - time.time()) + 1
+                            st.error(f"🔒 A licença **{chave_alvo}** está bloqueada por excesso de tentativas ({rest_alvo}s).")
                         else:
-                            with guard["lock"]:
-                                guard["falhas"] += 1
-                                tentativas = guard["falhas"]
-                                atraso = min(8.0, float(2 ** (tentativas - 1)))
-                                if tentativas >= 5:
-                                    guard["bloqueado_ate"] = time.time() + 300.0
-                                    guard["falhas"] = 0
-                            time.sleep(atraso)
-                            if tentativas >= 5:
-                                st.error("🔒 Limite de 5 tentativas excedido. Acesso bloqueado globalmente por 5 minutos.")
+                            pin_correto = pins.get(perfil, "")
+                            if pin_digitado and hmac.compare_digest(pin_digitado.strip(), pin_correto):
+                                with guard["lock"]:
+                                    guard["por_licenca"][chave_alvo] = {"falhas": 0, "bloqueado_ate": 0.0}
+                                if not nome_limpo:
+                                    nome_limpo = "Dono / CEO" if perfil == "ceo" else "Gerente"
+                                chave_ok = chave_alvo
+                                _gravar_licenca_salva_local(chave_ok)
+                                st.session_state["pin_autenticado"] = True
+                                st.session_state["nivel_acesso"] = perfil
+                                st.session_state["operador_nome"] = nome_limpo
+                                st.session_state["licenca_chave"] = chave_ok
+                                st.session_state["_salvar_cookie"] = _criar_cookie_sessao(perfil, nome_limpo, chave_ok)
+                                st.session_state["_salvar_lic_cookie"] = _criar_cookie_licenca(chave_ok)
+                                st.session_state.pop("_cookie_invalido", None)
+                                st.session_state.pop("_logout_pendente", None)
+                                st.rerun()
                             else:
-                                st.error(f"PIN incorreto ({tentativas}/5 tentativas).")
+                                with guard["lock"]:
+                                    estado_lic = guard["por_licenca"].setdefault(chave_alvo, {"falhas": 0, "bloqueado_ate": 0.0})
+                                    estado_lic["falhas"] += 1
+                                    tentativas = estado_lic["falhas"]
+                                    atraso = min(8.0, float(2 ** (tentativas - 1)))
+                                    if tentativas >= 5:
+                                        estado_lic["bloqueado_ate"] = time.time() + 300.0
+                                        estado_lic["falhas"] = 0
+                                time.sleep(atraso)
+                                if tentativas >= 5:
+                                    st.error(f"🔒 Limite de 5 tentativas excedido. Licença **{chave_alvo}** bloqueada por 5 minutos.")
+                                else:
+                                    st.error(f"PIN incorreto ({tentativas}/5 tentativas).")
         renderizar_recuperacao_acesso_app(
             APP_KEY,
             chave_ativa or chave_padrao,
