@@ -457,6 +457,9 @@ const CATALOGO_DEMO = [
   ['Tabaco para Enrolar / Fumo (Unidade)', 'Tabacaria Nacional', 'Cigarros & Tabacaria', '1 un', 'Unidade', 1, 0, 1.00, 2.50, 10, 'Tabacaria Nacional', 'Gôndola & Balcão (Mercearia/Tabacaria)', 30, 720, '7898912349022'],
   ['Isqueiro BIC Maxi Tradicional (Unidade)', 'BIC', 'Cigarros & Tabacaria', '1 un', 'Cartela (12 un)', 12, 0, 48.0, 6.5, 2, 'BIC Brasil', 'Gôndola & Balcão (Mercearia/Tabacaria)', 2, 1500, '3086123397293'],
   ['Seda Zomo / OCB King Size Slim (Livreto)', 'Zomo / OCB', 'Cigarros & Tabacaria', '33 folhas', 'Display (50 un)', 50, 0, 85.0, 4.0, 1, 'Tabacaria Nacional', 'Gôndola & Balcão (Mercearia/Tabacaria)', 1, 1500, '7898959123018'],
+  ['Seda Zomo Slim Alfalfa (33 Folhas)', 'Zomo', 'Cigarros & Tabacaria', '33 folhas', 'Display (50 un)', 50, 0, 85.0, 4.0, 1, 'Zomo / Tabacaria', 'Balcão', 1, 1500, '7898959123100'],
+  ['Seda Zomo Natural Perfect (33 Folhas)', 'Zomo', 'Cigarros & Tabacaria', '33 folhas', 'Display (50 un)', 50, 0, 85.0, 4.0, 1, 'Zomo / Tabacaria', 'Balcão', 1, 1500, '7898959123117'],
+  ['Seda Zomo Perfect Pack (33 Folhas + 34 Piteiras)', 'Zomo', 'Cigarros & Tabacaria', '33 folhas + 34 piteiras', 'Display (25 un)', 25, 0, 95.0, 7.0, 1, 'Zomo / Tabacaria', 'Balcão', 1, 1500, '7898959123124'],
   // Refrigerantes (Coca-Cola 7894900, Ambev 7891991, PepsiCo 7892840)
   ['Refrigerante Coca-Cola Original 2L', 'Coca-Cola', 'Refrigerantes', '2L', 'Fardo', 6, 0, 45.0, 10.5, 20, 'Coca-Cola FEMSA', 'Galpão Principal', 35, 180, '7894900011517'],
   ['Refrigerante Coca-Cola Original Lata 350ml', 'Coca-Cola', 'Refrigerantes', '350ml', 'Pack', 12, 0, 33.6, 4.5, 20, 'Coca-Cola FEMSA', 'Galpão Principal', 20, 160, '7894900010015'],
