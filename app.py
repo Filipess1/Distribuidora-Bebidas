@@ -382,10 +382,18 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
         with st.form("form_pin_acesso"):
             st.markdown(f"### {icone} {titulo_app}")
             if licenca_ja_ok:
-                st.caption("Selecione o perfil, informe seu nome e o PIN")
                 chave_lic_input = res_lic_ativa["licenca"]["chave"]
+                _dias_rest_login = res_lic_ativa.get("dias_restantes", 0)
+                st.markdown(
+                    f"""<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:0.84rem;color:#e2e8f0;">
+                        🔑 <b>Licença Ativa:</b> <code style="color:#fbbf24;">{chave_lic_input}</code>
+                        <span style="color:#94a3b8;float:right;">Válida ({_dias_rest_login}d)</span>
+                    </div>""",
+                    unsafe_allow_html=True,
+                )
+                st.caption("Selecione o perfil, informe seu nome (obrigatório) e digite o PIN")
             else:
-                st.caption("Ative sua Chave de Licença (apenas na 1ª vez ou renovação), escolha o perfil e digite o PIN")
+                st.caption("Informe a Chave de Licença acima, selecione o perfil, seu nome (obrigatório) e o PIN")
                 chave_lic_input = st.text_input(
                     "🔑 Chave de Licença:",
                     value=raw_lic_param if (raw_lic_param and raw_lic_param != "TROCAR") else "",
@@ -397,7 +405,7 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
                 format_func=lambda k: PERFIS_ROTULOS[k],
             )
             nome_operador = st.text_input(
-                "Seu Nome (identifica suas vendas):",
+                "Seu Nome (obrigatório):",
                 placeholder="Ex: João, Maria, Carlos",
             )
             pin_digitado = st.text_input("Digite o PIN de acesso:", type="password")
@@ -410,8 +418,8 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
                 else:
                     pins = _pins_da_licenca(res_lic)
                     nome_limpo = (nome_operador or "").strip()
-                    if perfil == "vendedor" and not nome_limpo:
-                        st.warning("Informe seu nome para identificar suas vendas.")
+                    if not nome_limpo:
+                        st.warning("⚠️ Informe seu nome para acessar o sistema.")
                     else:
                         chave_alvo = res_lic["licenca"]["chave"].strip().upper()
                         with guard["lock"]:
