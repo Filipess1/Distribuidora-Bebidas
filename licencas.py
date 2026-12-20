@@ -261,9 +261,9 @@ def _licencas_padrao() -> dict:
             "status": "ativa",
             "criada_em": hoje.isoformat(),
             "expira_em": exp_vitalicio,
-            "pin_ceo": "1234",
-            "pin_gerente": "2222",
-            "pin_operador": "1111",
+            "pin_ceo": "2026",
+            "pin_gerente": "2027",
+            "pin_operador": "1234",
             "max_clientes": 9999,
             "is_master": True,
             "observacoes": "Licença Mestre padrão (mantém o banco de dados principal do proprietário).",
@@ -281,9 +281,9 @@ def _licencas_padrao() -> dict:
             "status": "ativa",
             "criada_em": hoje.isoformat(),
             "expira_em": exp_demo,
-            "pin_ceo": "1234",
-            "pin_gerente": "2222",
-            "pin_operador": "1111",
+            "pin_ceo": "2026",
+            "pin_gerente": "2027",
+            "pin_operador": "1234",
             "max_clientes": 50,
             "is_master": False,
             "observacoes": "Banco de dados isolado para demonstração comercial a clientes.",
@@ -823,6 +823,7 @@ def renderizar_painel_admin_licencas(app_base_padrao: str = "distribuidora_bebid
                             item["pin_ceo"] = novo_ceo.strip() or "1234"
                             item["pin_gerente"] = novo_ger.strip() or "2222"
                             item["pin_operador"] = novo_op.strip() or "1111"
+                            item["pin_customizado"] = True
                             salvar_licenca(item)
                             st.success(f"PINs de {ch} atualizados!")
                             st.rerun()
