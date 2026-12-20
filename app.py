@@ -27,6 +27,19 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+st.markdown("""
+    <style>
+        #MainMenu, header, footer, [data-testid="stHeader"], [data-testid="stToolbar"],
+        [data-testid="stDecoration"], [data-testid="stStatusWidget"], .stAppDeployButton,
+        div[class*="viewerBadge"], div[class*="profileContainer"],
+        a[href*="github.com"], a[href*="streamlit.io/cloud"] {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+        }
+    </style>
+""", unsafe_allow_html=True)
+
 APP_KEY = "distribuidora_bebidas"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(BASE_DIR, "dados_distribuidora.json")
