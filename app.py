@@ -623,9 +623,11 @@ st.markdown("""
             display: none !important;
             height: 0 !important;
         }
-        html, body, .stApp, [data-testid="stAppViewContainer"], .main {
+        html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], .main {
             max-width: 100vw !important;
-            overflow-x: hidden !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            overflow: hidden !important;
             margin: 0 !important;
             padding: 0 !important;
             background: #f5f5f4 !important;
@@ -659,8 +661,8 @@ st.markdown("""
             border: none !important;
             width: 100% !important;
             max-width: 100vw !important;
-            height: calc(100dvh - 46px) !important;
-            min-height: calc(100vh - 46px) !important;
+            height: calc(100dvh - 48px) !important;
+            min-height: 0 !important;
             display: block !important;
         }
         div[data-testid="stHorizontalBlock"] {
