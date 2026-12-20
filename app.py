@@ -260,13 +260,13 @@ def _limpar_licenca_salva_local():
 
 def _pins_da_licenca(res_lic: dict) -> dict:
     lic = res_lic.get("licenca", {})
-    if not lic.get("pin_customizado") and (lic.get("is_master") or lic.get("chave") == CATALOGO_APPS[APP_KEY]["chave_mestre"]):
+    eh_mestre = bool(lic.get("is_master") or lic.get("chave") == CATALOGO_APPS[APP_KEY]["chave_mestre"])
+    if eh_mestre and not lic.get("pin_customizado"):
         return _obter_pins_por_perfil()
-    base = _obter_pins_por_perfil() if (lic.get("is_master") or lic.get("chave") == CATALOGO_APPS[APP_KEY]["chave_mestre"]) else {"ceo": "1234", "gerente": "2222", "vendedor": "1111"}
     return {
-        "ceo": str(lic.get("pin_ceo") if lic.get("pin_customizado") else base["ceo"]),
-        "gerente": str(lic.get("pin_gerente") if lic.get("pin_customizado") else base["gerente"]),
-        "vendedor": str(lic.get("pin_operador") if lic.get("pin_customizado") else base["vendedor"]),
+        "ceo": str(lic.get("pin_ceo") or "1234"),
+        "gerente": str(lic.get("pin_gerente") or "2222"),
+        "vendedor": str(lic.get("pin_operador") or "1111"),
     }
 
 
