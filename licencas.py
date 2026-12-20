@@ -1,9 +1,11 @@
+import base64
 import datetime
 import hmac
 import json
 import os
 import secrets
 import smtplib
+import urllib.parse
 from email.message import EmailMessage
 from zoneinfo import ZoneInfo
 
@@ -55,7 +57,8 @@ def _link_direto_licenca(app_base: str, chave: str) -> str:
         return ""
     if app_base == "safe_training_monitor":
         return f"{base_url}/?embed=true&embed_options=dark_theme"
-    return f"{base_url}/?lic={chave}&embed=true&embed_options=light_theme"
+    ch_enc = urllib.parse.quote(str(chave or "").strip())
+    return f"{base_url}/?lic={ch_enc}&embed=true&embed_options=light_theme"
 
 PLANOS_DIAS = {
     "Teste Grátis (7 Dias)": 7,
@@ -846,11 +849,35 @@ def renderizar_painel_admin_licencas(app_base_padrao: str = "distribuidora_bebid
                         if st.button("🔒 Fechar Painel", key=f"lock_{ch}_{chave_prefixo_ui}", use_container_width=True):
                             st.session_state[sess_key] = False
                             st.rerun()
-                with st.expander(f"🔗 Link Direto & Alterar PINs de {ch}", expanded=False):
+                with st.expander(f"🔗 Link Direto, Logo & Alterar PINs de {ch}", expanded=False):
                     _link_cli = _link_direto_licenca(item.get("app_base", ""), ch)
                     if _link_cli:
                         st.caption("🔗 Link direto com a licença (envie para o cliente):")
                         st.code(_link_cli, language=None)
+                    if item.get("logo_b64"):
+                        st.image(item["logo_b64"], width=88, caption="Logo ativa nesta licença")
+                    up_logo = st.file_uploader(
+                        "🖼️ Enviar/Trocar Logo desta Licença (PNG/JPG):",
+                        type=["png", "jpg", "jpeg", "webp"],
+                        key=f"up_logo_{ch}_{chave_prefixo_ui}",
+                    )
+                    cl1, cl2 = st.columns(2)
+                    with cl1:
+                        if st.button("💾 Salvar Logo", key=f"save_logo_{ch}_{chave_prefixo_ui}", use_container_width=True):
+                            if up_logo is not None:
+                                raw_b = up_logo.getvalue()
+                                mime = up_logo.type or "image/png"
+                                item["logo_b64"] = f"data:{mime};base64,{base64.b64encode(raw_b).decode('ascii')}"
+                                salvar_licenca(item)
+                                st.success(f"Logo salva na licença {ch}!")
+                                st.rerun()
+                            else:
+                                st.warning("Selecione uma imagem primeiro.")
+                    with cl2:
+                        if item.get("logo_b64") and st.button("🗑️ Remover Logo", key=f"rm_logo_{ch}_{chave_prefixo_ui}", use_container_width=True):
+                            item.pop("logo_b64", None)
+                            salvar_licenca(item)
+                            st.rerun()
                     cp1, cp2, cp3, cp4 = st.columns([1, 1, 1, 1])
                     with cp1:
                         novo_ceo = st.text_input("PIN CEO:", value=str(item.get("pin_ceo", "1234")), max_chars=12, key=f"edit_ceo_{ch}_{chave_prefixo_ui}")

@@ -382,6 +382,12 @@ def _verificar_pin_acesso(titulo_app: str, icone: str):
     with col_centro:
         st.markdown("<div style='height: 6vh'></div>", unsafe_allow_html=True)
         with st.form("form_pin_acesso"):
+            _logo_login = (res_lic_ativa.get("licenca", {}) if licenca_ja_ok else {}).get("logo_b64", "")
+            if _logo_login:
+                st.markdown(
+                    f'<div style="text-align:center;margin-bottom:8px;"><img src="{_logo_login}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,0.35);"></div>',
+                    unsafe_allow_html=True,
+                )
             st.markdown(f"### {icone} {titulo_app}")
             if licenca_ja_ok:
                 chave_lic_input = res_lic_ativa["licenca"]["chave"]
@@ -753,6 +759,7 @@ bridge_script = f"""
   const SYNC_TOKEN = {json.dumps(token_sincronizacao)};
   const CURRENT_ROLE = {json.dumps(nivel_acesso_atual)};
   const CURRENT_OPERATOR = {json.dumps(operador_atual)};
+  window.LICENSE_LOGO = {json.dumps(LICENCA_OBJ.get("logo_b64", ""))};
   const PORT = 443;
   const DATA_FILE = '';
   const BACKUP_DIR = '';

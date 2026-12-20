@@ -443,7 +443,10 @@
   function montar() {
     $('app').innerHTML =
       '<header class="card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">' +
-      '<div class="flex items-center gap-4"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-600 to-stone-800 flex items-center justify-center text-3xl shadow-md flex-shrink-0 cursor-pointer" onclick="A.tab(\'dashboard\')">🍺</div>' +
+      '<div class="flex items-center gap-4">' +
+      (window.LICENSE_LOGO
+        ? '<img src="' + window.LICENSE_LOGO + '" alt="Logo" class="w-16 h-16 rounded-full object-cover shadow-md flex-shrink-0 cursor-pointer border-2 border-amber-500" onclick="A.tab(\'dashboard\')">'
+        : '<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-600 to-stone-800 flex items-center justify-center text-3xl shadow-md flex-shrink-0 cursor-pointer" onclick="A.tab(\'dashboard\')">🍺</div>') +
       '<div><h1 id="h-empresa" class="text-xl sm:text-2xl font-extrabold text-stone-900 leading-tight"></h1><p class="text-xs text-stone-500">Venda Rápida ao Consumidor Final (PDV) · Estoque FEFO · Vasilhames</p><div id="h-status" class="mt-1"></div></div></div>' +
       '<div class="flex flex-wrap gap-2"><button class="btn btn-pri" onclick="A.tab(\'saida\')">🛒 Venda Rápida (PDV)</button><button class="btn btn-green" onclick="A.tab(\'mesas\')">🪑 Mesas / Consumo Local</button><button id="btn-hdr-precos" class="btn btn-out" onclick="A.tabelaPrecosModal()">💲 Editar Preços</button><button class="btn btn-dark" onclick="A.scanGlobal()">📷 Escanear</button><button class="btn btn-out" onclick="A.celular()">📱 Celular</button><button id="btn-hdr-config" class="btn btn-out" onclick="A.config()">⚙️ Ajustes</button></div></header>' +
       '<nav id="nav" class="flex gap-1.5 overflow-x-auto pb-1 border-b border-stone-300 text-sm font-semibold"></nav>' +
