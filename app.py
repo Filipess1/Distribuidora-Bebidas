@@ -10,6 +10,9 @@ import streamlit as st
 import streamlit.components.v1 as components
 from sqlalchemy import create_engine, text
 
+import importlib
+import licencas as _licencas_mod
+importlib.reload(_licencas_mod)
 from licencas import CATALOGO_APPS, renderizar_recuperacao_acesso_app, validar_licenca
 
 try:
