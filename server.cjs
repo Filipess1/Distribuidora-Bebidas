@@ -406,7 +406,19 @@ const BASE_EAN_EXTRA = {
   '7892840812416': { nome: 'Refrigerante H2OH! Limão 1,5L', marca: 'H2OH!', volume: '1.5L', categoria: 'Refrigerantes' },
   '7894900709926': { nome: 'Refrigerante Coca-Cola Zero Açúcar 2L', marca: 'Coca-Cola', volume: '2L', categoria: 'Refrigerantes' },
   '7891991001373': { nome: 'Refrigerante Guaraná Antarctica Zero 2L', marca: 'Antarctica', volume: '2L', categoria: 'Refrigerantes' },
-  '7891149440801': { nome: 'Refrigerante Sukita Laranja 2L', marca: 'Sukita', volume: '2L', categoria: 'Refrigerantes' }
+  '7891149440801': { nome: 'Refrigerante Sukita Laranja 2L', marca: 'Sukita', volume: '2L', categoria: 'Refrigerantes' },
+  '7893789206762': { nome: 'Cigarro Marlboro Red Box (20 un)', marca: 'Marlboro', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7893789200180': { nome: 'Cigarro Marlboro Gold Soft (20 un)', marca: 'Marlboro', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7893789202085': { nome: 'Cigarro Marlboro Blue (20 un)', marca: 'Marlboro', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7893789312951': { nome: 'Cigarro Marlboro Ice Burst Mint (20 un)', marca: 'Marlboro', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7893789210998': { nome: 'Cigarro Marlboro Filter Plus (20 un)', marca: 'Marlboro', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7891028607066': { nome: 'Cigarro Lucky Strike Red (20 un)', marca: 'Lucky Strike', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7891028604621': { nome: 'Cigarro Lucky Strike Ice Cube Click (20 un)', marca: 'Lucky Strike', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7891028608070': { nome: 'Cigarro Lucky Strike Wild Mix Box (20 un)', marca: 'Lucky Strike', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7891028164965': { nome: 'Cigarro Lucky Strike Blue Tepic (20 un)', marca: 'Lucky Strike', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7898994570226': { nome: 'Cigarro de Palha Paulistinha Tradicional (20 un)', marca: 'Paulistinha', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7898960653205': { nome: 'Cigarro de Palha Paulistinha Classic Menta c/ Filtro', marca: 'Paulistinha', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
+  '7898956381136': { nome: 'Tabaco Hi Tobacco Lata 80g', marca: 'Hi Tobacco', volume: '80g', categoria: 'Cigarros & Tabacaria' }
 };
 
 async function consultarEan(ean) {
@@ -527,6 +539,15 @@ const CATALOGO_DEMO = [
   ['Carvão de Coco Zomo Coco 500g', 'Zomo', 'Cigarros & Tabacaria', '500g', 'Caixa (24 un)', 24, 0, 210.0, 16.0, 1, 'Zomo Tabacaria', 'Prateleiras', 1, 1500, '7841881001020'],
   ['Carvão de Coco Zomo My Eco 1kg', 'Zomo', 'Cigarros & Tabacaria', '1kg', 'Caixa (12 un)', 12, 0, 195.0, 28.0, 1, 'Zomo Tabacaria', 'Prateleiras', 1, 1500, '7908149094788'],
   ['Isqueiro BIC Mini Tradicional (Unidade)', 'BIC', 'Cigarros & Tabacaria', '1 un', 'Cartela (12 un)', 12, 0, 38.0, 5.0, 2, 'BIC Brasil', 'Balcão', 2, 1500, '070330631328'],
+  // Cigarros especiais, Paieiros & Tabacos para enrolar
+  ['Cigarro Marlboro Ice Burst Mint — Carteira (20 un)', 'Marlboro', 'Cigarros & Tabacaria', '20 un', 'Pacote (10 maços)', 10, 0, 112.0, 13.5, 2, 'Philip Morris', 'Balcão', 2, 720, '7893789312951'],
+  ['Cigarro Lucky Strike Wild Mix Box — Carteira (20 un)', 'Lucky Strike', 'Cigarros & Tabacaria', '20 un', 'Pacote (10 maços)', 10, 0, 96.0, 11.5, 2, 'BAT / Souza Cruz', 'Balcão', 2, 720, '7891028608070'],
+  ['Cigarro de Palha Souza Paiol Original (Carteira)', 'Souza Paiol', 'Cigarros & Tabacaria', '20 un', 'Display (10 maços)', 10, 0, 145.0, 19.0, 2, 'Souza Paiol', 'Balcão', 2, 720, '7897425800031'],
+  ['Cigarro de Palha Souza Paiol Black Menthol (Carteira)', 'Souza Paiol', 'Cigarros & Tabacaria', '20 un', 'Display (10 maços)', 10, 0, 150.0, 20.0, 2, 'Souza Paiol', 'Balcão', 2, 720, '7898971244027'],
+  ['Tabaco Hi Tobacco Golden Virginia 35g', 'Hi Tobacco', 'Cigarros & Tabacaria', '35g', 'Box (10 un)', 10, 0, 165.0, 26.0, 1, 'Hi Tobacco', 'Balcão', 1, 720, '7898956381167'],
+  ['Tabaco Sasso Natural Virginia Blend 25g', 'Sasso', 'Cigarros & Tabacaria', '25g', 'Box (10 un)', 10, 0, 135.0, 22.0, 1, 'Sasso Tabacos', 'Balcão', 1, 720, '7898994462019'],
+  ['Tabaco Sasso Hash Destalado 25g', 'Sasso', 'Cigarros & Tabacaria', '25g', 'Box (10 un)', 10, 0, 145.0, 24.0, 1, 'Sasso Tabacos', 'Balcão', 1, 720, '7898994462040'],
+  ['Tabaco Amsterdam Natural Tobacco 25g', 'Amsterdam', 'Cigarros & Tabacaria', '25g', 'Box (10 un)', 10, 0, 140.0, 22.0, 1, 'Amsterdam Tabacos', 'Balcão', 1, 720, '7898952050050'],
   // Bebidas — variações populares com EAN Brasil
   ['Cerveja Heineken Zero Álcool Lata 350ml', 'Heineken', 'Cervejas', '350ml', 'Caixa', 12, 0, 52.0, 6.5, 4, 'Heineken Brasil', 'Câmara Fria (Cervejas)', 4, 150, '7896045506910'],
   ['Cerveja Spaten Latão 473ml', 'Spaten', 'Cervejas', '473ml', 'Caixa', 12, 0, 54.0, 6.8, 5, 'Ambev', 'Câmara Fria (Cervejas)', 5, 150, '7891991303200'],

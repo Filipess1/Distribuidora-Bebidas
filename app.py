@@ -838,6 +838,7 @@ bridge_script = f"""
         !cloudDb.produtos.some(p => /Zomo Slim Alfalfa/i.test(p.nome || '')) ||
         !cloudDb.produtos.some(p => /Bem Bolado Pop/i.test(p.nome || '')) ||
         !cloudDb.produtos.some(p => /Pepsi Black/i.test(p.nome || '')) ||
+        !cloudDb.produtos.some(p => /Hi Tobacco/i.test(p.nome || '')) ||
         cloudDb.produtos.some(p => /Picado|Unidade \(avulso\)/i.test(p.nome || '') && p.unPorCx !== 1)) {{
       try {{
         completarCatalogoDemo(cloudDb);
