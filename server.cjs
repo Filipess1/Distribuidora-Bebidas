@@ -362,6 +362,47 @@ function inferirCategoria(nome) {
   if (/chocolate|bombom|achocolat|bis\b|kit ?kat|lacta|nestle|nestlé|garoto|snickers|twix|baton|sonho de valsa|ouro branco|bala\b|chiclete|trident|halls|pirulito|doce|paçoca|pacoca|jujuba|fini|mentos|tic tac/.test(n)) return 'Chocolates & Doces';
   return 'Outros';
 }
+const BASE_EAN_EXTRA = {
+  '7896045505357': { nome: 'Cerveja Heineken Lata 269ml', marca: 'Heineken', volume: '269ml', categoria: 'Cervejas' },
+  '7896045505869': { nome: 'Cerveja Heineken Long Neck 330ml', marca: 'Heineken', volume: '330ml', categoria: 'Cervejas' },
+  '7896045507009': { nome: 'Cerveja Heineken Long Neck Retornável 330ml', marca: 'Heineken', volume: '330ml', categoria: 'Cervejas' },
+  '7896045506873': { nome: 'Cerveja Heineken Lata 350ml', marca: 'Heineken', volume: '350ml', categoria: 'Cervejas' },
+  '7891991297424': { nome: 'Cerveja Spaten Lata 350ml', marca: 'Spaten', volume: '350ml', categoria: 'Cervejas' },
+  '7891991303347': { nome: 'Cerveja Spaten Lata 269ml', marca: 'Spaten', volume: '269ml', categoria: 'Cervejas' },
+  '7891991297479': { nome: 'Cerveja Spaten Long Neck 355ml', marca: 'Spaten', volume: '355ml', categoria: 'Cervejas' },
+  '7891149010509': { nome: 'Cerveja Brahma Chopp Lata 350ml', marca: 'Brahma', volume: '350ml', categoria: 'Cervejas' },
+  '7891149103041': { nome: 'Cerveja Brahma Chopp 600ml / Latão 473ml', marca: 'Brahma', volume: '473ml', categoria: 'Cervejas' },
+  '7891149108459': { nome: 'Cerveja Brahma Duplo Malte Lata 350ml', marca: 'Brahma', volume: '350ml', categoria: 'Cervejas' },
+  '7891149102853': { nome: 'Cerveja Skol Pilsen Lata 350ml', marca: 'Skol', volume: '350ml', categoria: 'Cervejas' },
+  '7891149102877': { nome: 'Cerveja Skol Pilsen Latão 473ml', marca: 'Skol', volume: '473ml', categoria: 'Cervejas' },
+  '7891149103102': { nome: 'Cerveja Skol Pilsen Lata 269ml', marca: 'Skol', volume: '269ml', categoria: 'Cervejas' },
+  '7891149109746': { nome: 'Cerveja Skol Puro Malte Lata 350ml', marca: 'Skol', volume: '350ml', categoria: 'Cervejas' },
+  '7891991307956': { nome: 'Cerveja Budweiser Latão 473ml', marca: 'Budweiser', volume: '473ml', categoria: 'Cervejas' },
+  '7891991010801': { nome: 'Cerveja Budweiser Long Neck 330ml', marca: 'Budweiser', volume: '330ml', categoria: 'Cervejas' },
+  '7891991303774': { nome: 'Cerveja Corona Extra Long Neck 330ml', marca: 'Corona', volume: '330ml', categoria: 'Cervejas' },
+  '7891991305846': { nome: 'Cerveja Corona Extra Latão 473ml', marca: 'Corona', volume: '473ml', categoria: 'Cervejas' },
+  '7894900010282': { nome: 'Refrigerante Coca-Cola Lata 310ml (Pack c/6)', marca: 'Coca-Cola', volume: '310ml', categoria: 'Refrigerantes' },
+  '7894900011609': { nome: 'Refrigerante Coca-Cola PET 600ml', marca: 'Coca-Cola', volume: '600ml', categoria: 'Refrigerantes' },
+  '7891991002561': { nome: 'Refrigerante Guaraná Antarctica PET 1L', marca: 'Antarctica', volume: '1L', categoria: 'Refrigerantes' },
+  '7891991001151': { nome: 'Refrigerante Guaraná Antarctica PET 2L', marca: 'Antarctica', volume: '2L', categoria: 'Refrigerantes' },
+  '7896000071927': { nome: 'Energético Monster Energy Green Lata 473ml', marca: 'Monster', volume: '473ml', categoria: 'Energéticos & Isotônicos' },
+  '7898770420011': { nome: 'Energético Monster Strawberry Zero 473ml', marca: 'Monster', volume: '473ml', categoria: 'Energéticos & Isotônicos' },
+  '9002490209346': { nome: 'Energético Red Bull Lata 250ml', marca: 'Red Bull', volume: '250ml', categoria: 'Energéticos & Isotônicos' },
+  '5099873089798': { nome: 'Whisky Jack Daniel\'s Old No. 7 700ml', marca: 'Jack Daniel\'s', volume: '700ml', categoria: 'Whiskies & Destilados' },
+  '5000267013626': { nome: 'Whisky Johnnie Walker Red Label 1L', marca: 'Johnnie Walker', volume: '1L', categoria: 'Whiskies & Destilados' },
+  '7896010002041': { nome: 'Vodka Smirnoff Red 998ml', marca: 'Smirnoff', volume: '998ml', categoria: 'Whiskies & Destilados' },
+  '7312040018153': { nome: 'Vodka Absolut Original 1L', marca: 'Absolut', volume: '1L', categoria: 'Whiskies & Destilados' },
+  '7312040028152': { nome: 'Vodka Absolut Original 750ml', marca: 'Absolut', volume: '750ml', categoria: 'Whiskies & Destilados' },
+  '5000291020706': { nome: 'Gin Tanqueray London Dry 750ml', marca: 'Tanqueray', volume: '750ml', categoria: 'Whiskies & Destilados' },
+  '7896002100014': { nome: 'Cachaça 51 Tradicional 965ml', marca: '51', volume: '965ml', categoria: 'Whiskies & Destilados' },
+  '7896050200018': { nome: 'Aguardente Velho Barreiro 910ml', marca: 'Velho Barreiro', volume: '910ml', categoria: 'Whiskies & Destilados' },
+  '7891136051003': { nome: 'Aperitivo Campari 900ml', marca: 'Campari', volume: '900ml', categoria: 'Whiskies & Destilados' },
+  '7898927097707': { nome: 'Essência Ziggy Yellow Starburst 50g', marca: 'Ziggy', volume: '50g', categoria: 'Cigarros & Tabacaria' },
+  '7841881019452': { nome: 'Essência Zomo Refri Loko 50g', marca: 'Zomo', volume: '50g', categoria: 'Cigarros & Tabacaria' },
+  '7841881022216': { nome: 'Essência Zomo Strong Chocomint 50g', marca: 'Zomo', volume: '50g', categoria: 'Cigarros & Tabacaria' },
+  '3057067101253': { nome: 'Seda OCB Premium 1 1/4', marca: 'OCB', volume: '50 folhas', categoria: 'Cigarros & Tabacaria' }
+};
+
 async function consultarEan(ean) {
   const e = str(ean, 20).replace(/\D/g, '');
   if (!e) return { encontrado: false, ean: e };
@@ -370,6 +411,13 @@ async function consultarEan(ean) {
     return {
       encontrado: true, ean: e, nome: local[0], marca: local[1],
       volume: local[3], categoria: local[2], origem: 'Catálogo Nacional GTIN/EAN Brasil'
+    };
+  }
+  const extra = BASE_EAN_EXTRA[e] || BASE_EAN_EXTRA[e.replace(/^0+/, '')];
+  if (extra) {
+    return {
+      encontrado: true, ean: e, nome: extra.nome, marca: extra.marca,
+      volume: extra.volume, categoria: extra.categoria, origem: 'Base GTIN/EAN Bebidas & Tabacaria'
     };
   }
   if (eanCache[e]) return eanCache[e];
@@ -460,6 +508,25 @@ const CATALOGO_DEMO = [
   ['Seda Zomo Slim Alfalfa (33 Folhas)', 'Zomo', 'Cigarros & Tabacaria', '33 folhas', 'Display (50 un)', 50, 0, 85.0, 4.0, 1, 'Zomo / Tabacaria', 'Balcão', 1, 1500, '7898959123100'],
   ['Seda Zomo Natural Perfect (33 Folhas)', 'Zomo', 'Cigarros & Tabacaria', '33 folhas', 'Display (50 un)', 50, 0, 85.0, 4.0, 1, 'Zomo / Tabacaria', 'Balcão', 1, 1500, '7898959123117'],
   ['Seda Zomo Perfect Pack (33 Folhas + 34 Piteiras)', 'Zomo', 'Cigarros & Tabacaria', '33 folhas + 34 piteiras', 'Display (25 un)', 25, 0, 95.0, 7.0, 1, 'Zomo / Tabacaria', 'Balcão', 1, 1500, '7898959123124'],
+  ['Seda Bem Bolado Pop King Size Slim (Livreto)', 'Bem Bolado', 'Cigarros & Tabacaria', '35 folhas', 'Display (50 un)', 50, 0, 75.0, 4.0, 1, 'Bem Bolado', 'Balcão', 1, 1500, '7898924491331'],
+  ['Seda OCB Premium + Piteira King Size Slim', 'OCB', 'Cigarros & Tabacaria', '32 folhas + piteiras', 'Display (24 un)', 24, 0, 115.0, 9.0, 1, 'OCB / Tabacaria', 'Balcão', 1, 1500, '3057067331322'],
+  ['Seda OCB Virgin + Piteira King Size Slim', 'OCB', 'Cigarros & Tabacaria', '32 folhas + piteiras', 'Display (24 un)', 24, 0, 115.0, 9.0, 1, 'OCB / Tabacaria', 'Balcão', 1, 1500, '3057067337324'],
+  ['Seda Smoking Brown King Size (33 Folhas)', 'Smoking', 'Cigarros & Tabacaria', '33 folhas', 'Display (50 un)', 50, 0, 120.0, 5.5, 1, 'Smoking', 'Balcão', 1, 1500, '8414775013547'],
+  ['Seda Smoking Deluxe King Size (33 Folhas)', 'Smoking', 'Cigarros & Tabacaria', '33 folhas', 'Display (50 un)', 50, 0, 120.0, 5.5, 1, 'Smoking', 'Balcão', 1, 1500, '8414775011505'],
+  ['Seda RAW Classic King Size Slim', 'RAW', 'Cigarros & Tabacaria', '32 folhas', 'Display (50 un)', 50, 0, 160.0, 8.0, 1, 'RAW', 'Balcão', 1, 1500, '0716165177319'],
+  ['Essência Ziggy Hapocalys Mint 50g', 'Ziggy', 'Cigarros & Tabacaria', '50g', 'Box (10 un)', 10, 0, 75.0, 12.0, 1, 'Ziggy Tabacaria', 'Balcão', 1, 720, '7898927097684'],
+  ['Essência Ziggy Fresh Lemon 50g', 'Ziggy', 'Cigarros & Tabacaria', '50g', 'Box (10 un)', 10, 0, 75.0, 12.0, 1, 'Ziggy Tabacaria', 'Balcão', 1, 720, '7898927097691'],
+  ['Essência Ziggy Happy Berry 50g', 'Ziggy', 'Cigarros & Tabacaria', '50g', 'Box (10 un)', 10, 0, 75.0, 12.0, 1, 'Ziggy Tabacaria', 'Balcão', 1, 720, '7898927097929'],
+  ['Essência Zomo Abacaxi Tropical 50g', 'Zomo', 'Cigarros & Tabacaria', '50g', 'Box (10 un)', 10, 0, 70.0, 11.0, 1, 'Zomo Tabacaria', 'Balcão', 1, 720, '7908479402079'],
+  ['Carvão de Coco Zomo Coco 500g', 'Zomo', 'Cigarros & Tabacaria', '500g', 'Caixa (24 un)', 24, 0, 210.0, 16.0, 1, 'Zomo Tabacaria', 'Prateleiras', 1, 1500, '7841881001020'],
+  ['Carvão de Coco Zomo My Eco 1kg', 'Zomo', 'Cigarros & Tabacaria', '1kg', 'Caixa (12 un)', 12, 0, 195.0, 28.0, 1, 'Zomo Tabacaria', 'Prateleiras', 1, 1500, '7908149094788'],
+  ['Isqueiro BIC Mini Tradicional (Unidade)', 'BIC', 'Cigarros & Tabacaria', '1 un', 'Cartela (12 un)', 12, 0, 38.0, 5.0, 2, 'BIC Brasil', 'Balcão', 2, 1500, '070330631328'],
+  // Bebidas — variações populares com EAN Brasil
+  ['Cerveja Heineken Zero Álcool Lata 350ml', 'Heineken', 'Cervejas', '350ml', 'Caixa', 12, 0, 52.0, 6.5, 4, 'Heineken Brasil', 'Câmara Fria (Cervejas)', 4, 150, '7896045506910'],
+  ['Cerveja Spaten Latão 473ml', 'Spaten', 'Cervejas', '473ml', 'Caixa', 12, 0, 54.0, 6.8, 5, 'Ambev', 'Câmara Fria (Cervejas)', 5, 150, '7891991303200'],
+  ['Cerveja Corona Extra Lata 350ml', 'Corona', 'Cervejas', '350ml', 'Caixa', 12, 0, 58.0, 7.5, 4, 'Ambev', 'Câmara Fria (Cervejas)', 4, 150, '7891991308601'],
+  ['Energético Red Bull Lata 355ml', 'Red Bull', 'Energéticos & Isotônicos', '355ml', 'Pack', 12, 0, 92.0, 11.5, 3, 'Red Bull Brasil', 'Freezer Vertical 01', 3, 240, '9002490225353'],
+  ['Energético Red Bull Lata 473ml', 'Red Bull', 'Energéticos & Isotônicos', '473ml', 'Pack', 12, 0, 114.0, 14.0, 3, 'Red Bull Brasil', 'Freezer Vertical 01', 3, 240, '9002490214166'],
   // Refrigerantes (Coca-Cola 7894900, Ambev 7891991, PepsiCo 7892840)
   ['Refrigerante Coca-Cola Original 2L', 'Coca-Cola', 'Refrigerantes', '2L', 'Fardo', 6, 0, 45.0, 10.5, 20, 'Coca-Cola FEMSA', 'Galpão Principal', 35, 180, '7894900011517'],
   ['Refrigerante Coca-Cola Original Lata 350ml', 'Coca-Cola', 'Refrigerantes', '350ml', 'Pack', 12, 0, 33.6, 4.5, 20, 'Coca-Cola FEMSA', 'Galpão Principal', 20, 160, '7894900010015'],
