@@ -400,7 +400,13 @@ const BASE_EAN_EXTRA = {
   '7898927097707': { nome: 'Essência Ziggy Yellow Starburst 50g', marca: 'Ziggy', volume: '50g', categoria: 'Cigarros & Tabacaria' },
   '7841881019452': { nome: 'Essência Zomo Refri Loko 50g', marca: 'Zomo', volume: '50g', categoria: 'Cigarros & Tabacaria' },
   '7841881022216': { nome: 'Essência Zomo Strong Chocomint 50g', marca: 'Zomo', volume: '50g', categoria: 'Cigarros & Tabacaria' },
-  '3057067101253': { nome: 'Seda OCB Premium 1 1/4', marca: 'OCB', volume: '50 folhas', categoria: 'Cigarros & Tabacaria' }
+  '3057067101253': { nome: 'Seda OCB Premium 1 1/4', marca: 'OCB', volume: '50 folhas', categoria: 'Cigarros & Tabacaria' },
+  '7894900681017': { nome: 'Refrigerante Sprite Original Lata 350ml', marca: 'Sprite', volume: '350ml', categoria: 'Refrigerantes' },
+  '7894900301151': { nome: 'Água Tônica Schweppes Lata 220ml', marca: 'Schweppes', volume: '220ml', categoria: 'Refrigerantes' },
+  '7892840812416': { nome: 'Refrigerante H2OH! Limão 1,5L', marca: 'H2OH!', volume: '1.5L', categoria: 'Refrigerantes' },
+  '7894900709926': { nome: 'Refrigerante Coca-Cola Zero Açúcar 2L', marca: 'Coca-Cola', volume: '2L', categoria: 'Refrigerantes' },
+  '7891991001373': { nome: 'Refrigerante Guaraná Antarctica Zero 2L', marca: 'Antarctica', volume: '2L', categoria: 'Refrigerantes' },
+  '7891149440801': { nome: 'Refrigerante Sukita Laranja 2L', marca: 'Sukita', volume: '2L', categoria: 'Refrigerantes' }
 };
 
 async function consultarEan(ean) {
@@ -536,6 +542,19 @@ const CATALOGO_DEMO = [
   ['Refrigerante Fanta Laranja 2L', 'Fanta', 'Refrigerantes', '2L', 'Fardo', 6, 0, 38.4, 8.9, 10, 'Coca-Cola FEMSA', 'Galpão Principal', 12, 165, '7894900031515'],
   ['Refrigerante Sprite Limão Lata 350ml', 'Sprite', 'Refrigerantes', '350ml', 'Pack', 12, 0, 31.2, 4.2, 10, 'Coca-Cola FEMSA', 'Galpão Principal', 10, 165, '7894900050011'],
   ['Refrigerante Pepsi Cola Lata 350ml', 'Pepsi', 'Refrigerantes', '350ml', 'Pack', 12, 0, 28.8, 3.8, 10, 'Ambev / PepsiCo', 'Galpão Principal', 10, 160, '7892840800079'],
+  ['Refrigerante Coca-Cola Zero Açúcar 2L', 'Coca-Cola', 'Refrigerantes', '2L', 'Fardo', 6, 0, 45.0, 10.5, 8, 'Coca-Cola FEMSA', 'Galpão Principal', 8, 180, '7894900701517'],
+  ['Refrigerante Coca-Cola Original PET 600ml', 'Coca-Cola', 'Refrigerantes', '600ml', 'Fardo', 12, 0, 48.0, 6.5, 6, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 6, 160, '7894900011609'],
+  ['Refrigerante Guaraná Antarctica Zero 2L', 'Antarctica', 'Refrigerantes', '2L', 'Fardo', 6, 0, 36.0, 8.5, 6, 'Ambev', 'Galpão Principal', 6, 170, '7891991014014'],
+  ['Refrigerante Fanta Laranja Lata 350ml', 'Fanta', 'Refrigerantes', '350ml', 'Pack', 12, 0, 30.0, 4.0, 6, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 6, 160, '7894900030013'],
+  ['Refrigerante Sprite Zero Lata 350ml', 'Sprite', 'Refrigerantes', '350ml', 'Pack', 12, 0, 30.0, 4.0, 4, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 4, 160, '7894900060010'],
+  ['Refrigerante Pepsi 2L', 'Pepsi', 'Refrigerantes', '2L', 'Fardo', 6, 0, 34.0, 8.0, 6, 'PepsiCo / Ambev', 'Galpão Principal', 6, 170, '7892840800000'],
+  ['Refrigerante Pepsi Black (Zero) 2L', 'Pepsi', 'Refrigerantes', '2L', 'Fardo', 6, 0, 34.0, 8.0, 6, 'PepsiCo / Ambev', 'Galpão Principal', 6, 170, '7892840813444'],
+  ['Refrigerante Sukita Laranja 2L', 'Sukita', 'Refrigerantes', '2L', 'Fardo', 6, 0, 32.0, 7.5, 4, 'Ambev', 'Galpão Principal', 4, 170, '7891149440887'],
+  ['Refrigerante Soda Limonada Antarctica 2L', 'Antarctica', 'Refrigerantes', '2L', 'Fardo', 6, 0, 34.0, 8.0, 4, 'Ambev', 'Galpão Principal', 4, 170, '7891991001359'],
+  ['Refrigerante Kuat Guaraná 2L', 'Kuat', 'Refrigerantes', '2L', 'Fardo', 6, 0, 32.0, 7.5, 4, 'Coca-Cola FEMSA', 'Galpão Principal', 4, 170, '7894900911510'],
+  ['Refrigerante H2OH! Limão 500ml', 'H2OH!', 'Refrigerantes', '500ml', 'Fardo', 12, 0, 38.0, 5.0, 4, 'PepsiCo / Ambev', 'Freezer Vertical 02', 4, 160, '7892840812447'],
+  ['Refrigerante H2OH! Citrus 500ml', 'H2OH!', 'Refrigerantes', '500ml', 'Fardo', 12, 0, 38.0, 5.0, 4, 'PepsiCo / Ambev', 'Freezer Vertical 02', 4, 160, '7892840812737'],
+  ['Água Tônica Schweppes Lata 350ml', 'Schweppes', 'Refrigerantes', '350ml', 'Pack', 12, 0, 34.0, 4.5, 4, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 4, 180, '7894900300017'],
   // Águas & Sucos
   ['Água Mineral Crystal sem Gás 500ml', 'Crystal', 'Águas', '500ml', 'Fardo', 12, 0, 12.0, 2.5, 30, 'Coca-Cola FEMSA', 'Galpão Reserva / Paletes', 80, 300, '7894900530001'],
   ['Água Mineral Crystal com Gás 500ml', 'Crystal', 'Águas', '500ml', 'Fardo', 12, 0, 15.6, 3.0, 15, 'Coca-Cola FEMSA', 'Galpão Reserva / Paletes', 25, 300, '7894900531008'],
