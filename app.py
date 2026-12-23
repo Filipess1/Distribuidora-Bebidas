@@ -839,6 +839,7 @@ bridge_script = f"""
         !cloudDb.produtos.some(p => /Bem Bolado Pop/i.test(p.nome || '')) ||
         !cloudDb.produtos.some(p => /Pepsi Black/i.test(p.nome || '')) ||
         !cloudDb.produtos.some(p => /Hi Tobacco/i.test(p.nome || '')) ||
+        !cloudDb.produtos.some(p => /Caninha Sertaneja/i.test(p.nome || '')) ||
         cloudDb.produtos.some(p => /Picado|Unidade \(avulso\)/i.test(p.nome || '') && p.unPorCx !== 1)) {{
       try {{
         if (cloudDb.lotes && cloudDb.lotes.length > 0) {{

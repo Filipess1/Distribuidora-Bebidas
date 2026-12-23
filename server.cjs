@@ -418,7 +418,24 @@ const BASE_EAN_EXTRA = {
   '7891028164965': { nome: 'Cigarro Lucky Strike Blue Tepic (20 un)', marca: 'Lucky Strike', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
   '7898994570226': { nome: 'Cigarro de Palha Paulistinha Tradicional (20 un)', marca: 'Paulistinha', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
   '7898960653205': { nome: 'Cigarro de Palha Paulistinha Classic Menta c/ Filtro', marca: 'Paulistinha', volume: '20 un', categoria: 'Cigarros & Tabacaria' },
-  '7898956381136': { nome: 'Tabaco Hi Tobacco Lata 80g', marca: 'Hi Tobacco', volume: '80g', categoria: 'Cigarros & Tabacaria' }
+  '7898956381136': { nome: 'Tabaco Hi Tobacco Lata 80g', marca: 'Hi Tobacco', volume: '80g', categoria: 'Cigarros & Tabacaria' },
+  '5000265090056': { nome: 'Whisky White Horse (Cavalo Branco) 1L', marca: 'White Horse', volume: '1L', categoria: 'Whiskies & Destilados' },
+  '5000265101479': { nome: 'Whisky White Horse 750ml', marca: 'White Horse', volume: '750ml', categoria: 'Whiskies & Destilados' },
+  '5000265101042': { nome: 'Whisky White Horse 500ml', marca: 'White Horse', volume: '500ml', categoria: 'Whiskies & Destilados' },
+  '5000281004020': { nome: 'Whisky Old Parr 12 Anos 1L', marca: 'Old Parr', volume: '1L', categoria: 'Whiskies & Destilados' },
+  '5000281003160': { nome: 'Whisky Old Parr 12 Anos 750ml', marca: 'Old Parr', volume: '750ml', categoria: 'Whiskies & Destilados' },
+  '5000281005034': { nome: 'Whisky Old Parr 12 Anos 500ml', marca: 'Old Parr', volume: '500ml', categoria: 'Whiskies & Destilados' },
+  '5010106111956': { nome: 'Whisky Ballantine\'s Finest 1L', marca: 'Ballantine\'s', volume: '1L', categoria: 'Whiskies & Destilados' },
+  '5010106111451': { nome: 'Whisky Ballantine\'s Finest 750ml', marca: 'Ballantine\'s', volume: '750ml', categoria: 'Whiskies & Destilados' },
+  '5000299628768': { nome: 'Whisky Ballantine\'s 10 Anos 1L', marca: 'Ballantine\'s', volume: '1L', categoria: 'Whiskies & Destilados' },
+  '5000299602379': { nome: 'Whisky Chivas Regal 12 Anos 750ml', marca: 'Chivas Regal', volume: '750ml', categoria: 'Whiskies & Destilados' },
+  '5000299611197': { nome: 'Whisky Chivas Extra 13 Anos 750ml', marca: 'Chivas Regal', volume: '750ml', categoria: 'Whiskies & Destilados' },
+  '5000196001381': { nome: 'Whisky Black & White 700ml', marca: 'Black & White', volume: '700ml', categoria: 'Whiskies & Destilados' },
+  '7891050000101': { nome: 'Whisky Passport Scotch 1L', marca: 'Passport', volume: '1L', categoria: 'Whiskies & Destilados' },
+  '7891050001245': { nome: 'Whisky Passport Scotch 250ml', marca: 'Passport', volume: '250ml', categoria: 'Whiskies & Destilados' },
+  '5000196001107': { nome: 'Whisky Buchanan\'s Deluxe 12 Anos 750ml', marca: 'Buchanan\'s', volume: '750ml', categoria: 'Whiskies & Destilados' },
+  '5000196003774': { nome: 'Whisky Buchanan\'s Master 750ml', marca: 'Buchanan\'s', volume: '750ml', categoria: 'Whiskies & Destilados' },
+  '7897946400055': { nome: 'Caninha Sertaneja Adoçada 600ml', marca: 'Caninha Sertaneja', volume: '600ml', categoria: 'Whiskies & Destilados' }
 };
 
 async function consultarEan(ean) {
@@ -606,6 +623,17 @@ const CATALOGO_DEMO = [
   ['Cachaça Velho Barreiro 910ml', 'Velho Barreiro', 'Whiskies & Destilados', '910ml', 'Caixa', 12, 0, 118, 14.9, 2, 'Tatuzinho', 'Adega, Whiskies & Doses', 2, 900, '7896050200018'],
   ['Conhaque Dreher 900ml', 'Dreher', 'Whiskies & Destilados', '900ml', 'Caixa', 12, 0, 198, 23.9, 2, 'Campari Group', 'Adega, Whiskies & Doses', 2, 900, '7896007200016'],
   ['Aperitivo Campari Bitter 900ml', 'Campari', 'Whiskies & Destilados', '900ml', 'Unidade', 1, 0, 44.0, 62.0, 6, 'Campari Group', 'Adega, Whiskies & Doses', 12, 900, '7896007201013'],
+  ['Whisky Black & White 1L', 'Black & White', 'Whiskies & Destilados', '1L', 'Unidade', 1, 0, 42.0, 62.0, 2, 'Diageo', 'Adega, Whiskies & Doses', 3, 900, '5000196001305'],
+  ['Whisky Teacher\'s Highland Cream 1L', 'Teacher\'s', 'Whiskies & Destilados', '1L', 'Unidade', 1, 0, 39.0, 58.0, 2, 'Beam Suntory', 'Adega, Whiskies & Doses', 3, 900, '5010093501778'],
+  ['Cachaça 51 Ouro Lata 350ml', 'Cachaça 51', 'Whiskies & Destilados', '350ml', 'Pack', 12, 0, 48.0, 6.5, 2, 'Cia Müller', 'Adega, Whiskies & Doses', 2, 720, '7896002111003'],
+  ['Caninha Sertaneja Tradicional Vidro 970ml', 'Caninha Sertaneja', 'Whiskies & Destilados', '970ml', 'Caixa', 12, 0, 96.0, 12.0, 2, 'Aidar', 'Adega, Whiskies & Doses', 2, 900, '7897946400079'],
+  ['Caninha Sertaneja PET 500ml', 'Caninha Sertaneja', 'Whiskies & Destilados', '500ml', 'Caixa', 12, 0, 54.0, 7.5, 2, 'Aidar', 'Adega, Whiskies & Doses', 2, 900, '7897946400062'],
+  ['Caninha Sertaneja Ouro 970ml', 'Caninha Sertaneja', 'Whiskies & Destilados', '970ml', 'Caixa', 12, 0, 108.0, 14.0, 2, 'Aidar', 'Adega, Whiskies & Doses', 2, 900, '7897946400840'],
+  ['Conhaque São João da Barra Alcatrão 900ml', 'São João da Barra', 'Whiskies & Destilados', '900ml', 'Caixa', 12, 0, 144.0, 18.0, 2, 'São João da Barra', 'Adega, Whiskies & Doses', 2, 900, '7896022610005'],
+  ['Cachaça Ypióca Ouro Conta Gota 965ml', 'Ypióca', 'Whiskies & Destilados', '965ml', 'Caixa', 12, 0, 168.0, 21.0, 2, 'Ypióca / Diageo', 'Adega, Whiskies & Doses', 2, 900, '7896383700681'],
+  ['Cachaça Ypióca Empalhada Ouro 965ml', 'Ypióca', 'Whiskies & Destilados', '965ml', 'Caixa', 12, 0, 192.0, 24.0, 2, 'Ypióca / Diageo', 'Adega, Whiskies & Doses', 2, 900, '7896383700704'],
+  ['Cachaça Jamel Tradicional Vidro 970ml', 'Jamel', 'Whiskies & Destilados', '970ml', 'Caixa', 12, 0, 108.0, 13.5, 2, 'Jamel', 'Adega, Whiskies & Doses', 2, 900, '7898172660107'],
+  ['Cachaça Jamel PET 910ml', 'Jamel', 'Whiskies & Destilados', '910ml', 'Caixa', 12, 0, 96.0, 12.0, 2, 'Jamel', 'Adega, Whiskies & Doses', 2, 900, '7898172660183'],
   // Doses & Drinks (balcão)
   ['Dose Whisky Red Label (50ml)', 'Johnnie Walker', 'Doses & Drinks', '50ml', 'Garrafa (20 doses)', 20, 0, 68, 12.0, 2, 'Diageo', 'Adega, Whiskies & Doses', 2, 700, '7893218002064'],
   ['Dose Whisky Jack Daniel\'s (50ml)', 'Jack Daniel\'s', 'Doses & Drinks', '50ml', 'Garrafa (20 doses)', 20, 0, 115, 18.0, 2, 'Brown-Forman', 'Adega, Whiskies & Doses', 1, 700, '7891125181605'],
