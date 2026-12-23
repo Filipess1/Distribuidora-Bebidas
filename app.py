@@ -841,13 +841,10 @@ bridge_script = f"""
         !cloudDb.produtos.some(p => /Hi Tobacco/i.test(p.nome || '')) ||
         cloudDb.produtos.some(p => /Picado|Unidade \(avulso\)/i.test(p.nome || '') && p.unPorCx !== 1)) {{
       try {{
-        completarCatalogoDemo(cloudDb);
-        if (cloudDb._estoqueZeradoManualmente) {{
-          cloudDb.lotes = [];
-          cloudDb.mesas = [];
-          cloudDb.vendas = [];
-          cloudDb.historico = [];
+        if (cloudDb.lotes && cloudDb.lotes.length > 0) {{
+          delete cloudDb._estoqueZeradoManualmente;
         }}
+        completarCatalogoDemo(cloudDb, {{ semEstoqueDemo: Boolean(cloudDb._estoqueZeradoManualmente) }});
         return true;
       }} catch (_) {{}}
     }}

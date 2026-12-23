@@ -719,7 +719,8 @@ function normChaveProd(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-function completarCatalogoDemo(db) {
+function completarCatalogoDemo(db, opts) {
+  const semEstoqueDemo = Boolean((opts && opts.semEstoqueDemo) || db._estoqueZeradoManualmente);
   let adicionados = 0;
   let atualizados = 0;
   // Remover Chopp antigo e migrar depósitos renomeados
@@ -777,14 +778,16 @@ function completarCatalogoDemo(db) {
       custo: custoCalc, preco: c[8], precoCx: c[15] || 0, minimo: c[9] * c[5], fornecedor: c[10], depositoPadrao: c[11],
       ean
     });
-    aplicarEntrada(db, {
-      produtoId: p.id, qtd: (c[12] || 5) * p.unPorCx, validade: addDias(c[13] || 150),
-      lote: 'L' + ean.slice(-4), custoUn: p.custo
-    }, { nf: String(1000 + adicionados), fornecedor: p.fornecedor });
+    if (!semEstoqueDemo) {
+      aplicarEntrada(db, {
+        produtoId: p.id, qtd: (c[12] || 5) * p.unPorCx, validade: addDias(c[13] || 150),
+        lote: 'L' + ean.slice(-4), custoUn: p.custo
+      }, { nf: String(1000 + adicionados), fornecedor: p.fornecedor });
+    }
     adicionados++;
   });
   if (!Array.isArray(db.mesas)) db.mesas = [];
-  if (!db.mesas.length && db.produtos.length >= 25) {
+  if (!semEstoqueDemo && !db.mesas.length && db.produtos.length >= 25) {
     const pCerveja = db.produtos[0];
     const pDose = db.produtos.find(p => p.categoria === 'Doses & Drinks') || db.produtos[1];
     const pSalg = db.produtos.find(p => p.categoria === 'Salgadinhos & Petiscos') || db.produtos[2];
@@ -957,6 +960,7 @@ R_POST('/api/produto/precos', (db, b, role) => {
 });
 
 R_POST('/api/entrada', (db, b) => {
+  delete db._estoqueZeradoManualmente;
   const lote = aplicarEntrada(db, b, { nf: str(b.nf, 30), fornecedor: str(b.fornecedor, 80), atualizarCusto: b.atualizarCusto !== false });
   return { success: true, lote };
 });
@@ -964,6 +968,7 @@ R_POST('/api/entrada-lote', (db, b) => {
   const itens = Array.isArray(b.itens) ? b.itens : [];
   if (!itens.length) throw new Error('Nenhum item para dar entrada');
   if (itens.length > 500) throw new Error('Limite máximo de 500 itens por nota fiscal');
+  delete db._estoqueZeradoManualmente;
   const ctx = { nf: str(b.nf, 30), fornecedor: str(b.fornecedor, 80), tipo: 'Entrada (NF-e)' };
   itens.forEach(it => aplicarEntrada(db, it, ctx));
   return { success: true, total: itens.length };
