@@ -435,7 +435,13 @@ const BASE_EAN_EXTRA = {
   '7891050001245': { nome: 'Whisky Passport Scotch 250ml', marca: 'Passport', volume: '250ml', categoria: 'Whiskies & Destilados' },
   '5000196001107': { nome: 'Whisky Buchanan\'s Deluxe 12 Anos 750ml', marca: 'Buchanan\'s', volume: '750ml', categoria: 'Whiskies & Destilados' },
   '5000196003774': { nome: 'Whisky Buchanan\'s Master 750ml', marca: 'Buchanan\'s', volume: '750ml', categoria: 'Whiskies & Destilados' },
-  '7897946400055': { nome: 'Caninha Sertaneja Adoçada 600ml', marca: 'Caninha Sertaneja', volume: '600ml', categoria: 'Whiskies & Destilados' }
+  '7897946400055': { nome: 'Caninha Sertaneja Adoçada 600ml', marca: 'Caninha Sertaneja', volume: '600ml', categoria: 'Whiskies & Destilados' },
+  '611269991000': { nome: 'Energético Red Bull Energy Drink 250ml', marca: 'Red Bull', volume: '250ml', categoria: 'Energéticos & Isotônicos' },
+  '7894900027013': { nome: 'Refrigerante Coca-Cola Original Garrafa 2L', marca: 'Coca-Cola', volume: '2L', categoria: 'Refrigerantes' },
+  '7896045506880': { nome: 'Cerveja Heineken Lata 350ml', marca: 'Heineken', volume: '350ml', categoria: 'Cervejas' },
+  '7896045506941': { nome: 'Cerveja Amstel Lata 350ml', marca: 'Amstel', volume: '350ml', categoria: 'Cervejas' },
+  '7891149104949': { nome: 'Cerveja Brahma Chopp Lata 350ml', marca: 'Brahma', volume: '350ml', categoria: 'Cervejas' },
+  '7891149108732': { nome: 'Cerveja Corona Extra Long Neck 330ml', marca: 'Corona', volume: '330ml', categoria: 'Cervejas' }
 };
 
 async function consultarEan(ean) {
@@ -740,7 +746,40 @@ const CATALOGO_DEMO = [
   ['Salgadinho Peliskão Sabores (Queijo / Presunto / Churrasco) 60g', 'Peliskão', 'Salgadinhos & Petiscos', '60g', 'Fardo', 10, 0, 20.0, 3.00, 2, 'Peliskão', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348025'],
   ['Torresmo / Pururuca Pelitas Bacon 50g', 'Pelitas', 'Salgadinhos & Petiscos', '50g', 'Fardo', 10, 0, 25.0, 4.00, 2, 'Pelitas', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348032'],
   ['Batata / Salgadinho Freetoz (Churrasco / Cebola) 60g', 'Freetoz', 'Salgadinhos & Petiscos', '60g', 'Fardo', 10, 0, 22.0, 3.50, 2, 'Freetoz', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348049'],
-  ['Salgadinho Kró / Mais Kró (Requeijão / Churrasco / Queijo / Bacon) 60g', 'Kró', 'Salgadinhos & Petiscos', '60g', 'Fardo', 10, 0, 20.0, 3.00, 2, 'Kró Alimentos', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348056']
+  ['Salgadinho Kró / Mais Kró (Requeijão / Churrasco / Queijo / Bacon) 60g', 'Kró', 'Salgadinhos & Petiscos', '60g', 'Fardo', 10, 0, 20.0, 3.00, 2, 'Kró Alimentos', 'Gôndola & Balcão (Mercearia/Tabacaria)', 3, 150, '7898912348056'],
+  // Produtos adicionados pelo depósito com códigos reais
+  ['Cerveja Heineken Lata 269ml', 'Heineken', 'Cervejas', '269ml', 'Caixa', 8, 0, 28.0, 5.0, 4, 'Heineken Brasil', 'Câmara Fria (Cervejas)', 4, 150, '7896045506606'],
+  ['Cerveja Heineken Shot 250ml', 'Heineken', 'Cervejas', '250ml', 'Caixa', 6, 0, 27.0, 7.0, 4, 'Heineken Brasil', 'Câmara Fria (Cervejas)', 4, 150, '7896045507276'],
+  ['Cerveja Amstel Lata 269ml', 'Amstel', 'Cervejas', '269ml', 'Caixa', 12, 0, 32.0, 4.0, 4, 'Heineken Brasil', 'Câmara Fria (Cervejas)', 4, 150, '7896045506316'],
+  ['Cerveja Amstel Ultra Lata 269ml', 'Amstel Ultra', 'Cervejas', '269ml', 'Caixa', 12, 0, 38.0, 5.0, 4, 'Heineken Brasil', 'Câmara Fria (Cervejas)', 4, 150, '7896045506422'],
+  ['Cerveja Brahma Chopp Lata 269ml', 'Brahma', 'Cervejas', '269ml', 'Caixa', 15, 0, 39.0, 4.0, 4, 'Ambev', 'Câmara Fria (Cervejas)', 4, 150, '7891149109050'],
+  ['Cerveja Antarctica Pilsen Lata 269ml', 'Antarctica', 'Cervejas', '269ml', 'Caixa', 15, 0, 39.0, 4.0, 4, 'Ambev', 'Câmara Fria (Cervejas)', 4, 150, '7891991015639'],
+  ['Cerveja Antarctica Original Lata 269ml', 'Antarctica Original', 'Cervejas', '269ml', 'Caixa', 15, 0, 48.0, 5.0, 4, 'Ambev', 'Câmara Fria (Cervejas)', 4, 150, '7891991297929'],
+  ['Cerveja Coronita Extra 210ml', 'Coronita', 'Cervejas', '210ml', 'Caixa', 24, 0, 108.0, 7.0, 3, 'Ambev', 'Câmara Fria (Cervejas)', 3, 180, '7891149108763'],
+  ['Cerveja Kaiser Lata 350ml', 'Kaiser', 'Cervejas', '350ml', 'Caixa', 12, 0, 36.0, 5.0, 4, 'Heineken Brasil', 'Câmara Fria (Cervejas)', 4, 150, '7896045512317'],
+  ['Energético Vulcano 2L', 'Vulcano', 'Energéticos & Isotônicos', '2L', 'Fardo', 6, 0, 66.0, 18.0, 3, 'Vulcano', 'Freezer Vertical 01', 3, 180, '7899465201823'],
+  ['Chopp de Vinho Campo Largo 500ml', 'Campo Largo', 'Vinhos & Espumantes', '500ml', 'Caixa', 15, 0, 112.5, 12.0, 3, 'Campo Largo', 'Freezer Vertical 01', 3, 180, '17896931615198'],
+  ['Suco Del Valle Néctar Pêssego Caixa 1L', 'Del Valle', 'Sucos & Chás', '1L', 'Caixa', 12, 0, 72.0, 10.0, 3, 'Coca-Cola FEMSA', 'Galpão Principal', 3, 180, '7898341430036'],
+  ['Suco Del Valle Néctar Uva Caixa 1L', 'Del Valle', 'Sucos & Chás', '1L', 'Caixa', 12, 0, 72.0, 10.0, 3, 'Coca-Cola FEMSA', 'Galpão Principal', 3, 180, '7898341430098'],
+  ['Suco Nutri Néctar Caixa 1L', 'Nutri Néctar', 'Sucos & Chás', '1L', 'Caixa', 12, 0, 66.0, 10.0, 3, 'Nutri Néctar', 'Galpão Principal', 3, 180, '7898961490410'],
+  ['Suco Nutri Néctar 200ml', 'Nutri Néctar', 'Sucos & Chás', '200ml', 'Fardo', 12, 0, 21.6, 3.0, 3, 'Nutri Néctar', 'Freezer Vertical 02', 3, 180, '7898920195240'],
+  ['Água de Coco Quadrado com Polpa 1L', 'Quadrado', 'Águas', '1L', 'Caixa', 12, 0, 84.0, 10.0, 3, 'Quadrado', 'Galpão Principal', 3, 180, '7898641871690'],
+  ['Água de Coco Ducoco Caixa 1L', 'Ducoco', 'Águas', '1L', 'Caixa', 12, 0, 84.0, 10.0, 3, 'Ducoco', 'Galpão Principal', 3, 180, '7896016608766'],
+  ['Água de Coco Ducoco 200ml', 'Ducoco', 'Águas', '200ml', 'Caixa', 12, 0, 30.0, 4.0, 3, 'Ducoco', 'Freezer Vertical 02', 3, 180, '7896016601972'],
+  ['Água Mineral Natural com Gás Ibiá 500ml', 'Ibiá', 'Águas', '500ml', 'Fardo', 12, 0, 18.0, 3.0, 5, 'Ibiá', 'Galpão Reserva / Paletes', 5, 300, '788918163039'],
+  ['Água Mineral Natural Itiquira 500ml', 'Itiquira', 'Águas', '500ml', 'Fardo', 12, 0, 16.8, 3.0, 5, 'Itiquira', 'Galpão Reserva / Paletes', 5, 300, '7898924120040'],
+  ['Refrigerante H2OH! Limoneto 500ml', 'H2OH!', 'Refrigerantes', '500ml', 'Fardo', 12, 0, 38.0, 5.0, 4, 'PepsiCo / Ambev', 'Freezer Vertical 02', 4, 160, '7892840812850'],
+  ['Refrigerante Schweppes Citrus Lata 310ml', 'Schweppes', 'Refrigerantes', '310ml', 'Pack', 12, 0, 30.0, 4.0, 4, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 4, 160, '7894900321159'],
+  ['Refrigerante Coca-Cola Zero Açúcar Lata 310ml', 'Coca-Cola', 'Refrigerantes', '310ml', 'Pack', 12, 0, 30.0, 4.0, 4, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 4, 160, '7894900701159'],
+  ['Refrigerante Coca-Cola Original Lata 310ml', 'Coca-Cola', 'Refrigerantes', '310ml', 'Pack', 12, 0, 30.0, 4.0, 6, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 6, 160, '7894900011159'],
+  ['Refrigerante Coca-Cola Original Lata 220ml', 'Coca-Cola', 'Refrigerantes', '220ml', 'Pack', 12, 0, 24.0, 3.0, 4, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 4, 160, '7894900010398'],
+  ['Refrigerante Coca-Cola Original Retornável 2L', 'Coca-Cola', 'Refrigerantes', '2L', 'Caixa', 12, 1, 78.0, 10.0, 4, 'Coca-Cola FEMSA', 'Galpão Principal', 4, 180, '7894900027082'],
+  ['Refrigerante Fanta Laranja Retornável 2L', 'Fanta', 'Refrigerantes', '2L', 'Caixa', 12, 1, 66.0, 8.0, 3, 'Coca-Cola FEMSA', 'Galpão Principal', 3, 180, '7894900034219'],
+  ['Refrigerante Guaraná Antarctica Lata 269ml', 'Antarctica', 'Refrigerantes', '269ml', 'Pack', 12, 0, 28.0, 4.0, 4, 'Ambev', 'Freezer Vertical 02', 4, 160, '7891991012867'],
+  ['Refrigerante Fanta Uva Lata 310ml', 'Fanta', 'Refrigerantes', '310ml', 'Pack', 12, 0, 30.0, 4.0, 4, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 4, 160, '7894900051155'],
+  ['Refrigerante Fanta Laranja Lata 310ml', 'Fanta', 'Refrigerantes', '310ml', 'Pack', 12, 0, 30.0, 4.0, 4, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 4, 160, '7894900031157'],
+  ['Refrigerante Sprite Lata 310ml', 'Sprite', 'Refrigerantes', '310ml', 'Pack', 12, 0, 30.0, 4.0, 4, 'Coca-Cola FEMSA', 'Freezer Vertical 02', 4, 160, '7894900681024'],
+  ['Refrigerante Guaraná Antarctica PET 600ml', 'Antarctica', 'Refrigerantes', '600ml', 'Fardo', 12, 0, 42.0, 6.0, 4, 'Ambev', 'Freezer Vertical 02', 4, 160, '7891991002646']
 ];
 
 function normChaveProd(s) {
